@@ -1,0 +1,23 @@
+# Computer Vision & Real-time Pose Tracking (Modern MediaPipe Tasks API)
+mediapipe>=0.10.14
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Configuration & Data Processing
+PyYAML>=6.0
+pandas>=2.0.0
+
+# User Interface, Audio Feedback & Clinical PDF Reporting
+streamlit>=1.37.0
+pyttsx3>=2.90
+piper-tts>=1.8.0,<2
+edge-tts>=7.0.0
+miniaudio>=1.60
+pywebview>=5.0.0; sys_platform == "win32"
+sounddevice>=0.5.0
+reportlab>=4.0.0
+matplotlib>=3.8.0
+pillow>=10.1.0
+
+# Testing & Quality Assurance
+pytest>=7.4.0

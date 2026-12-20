@@ -1,0 +1,15 @@
+# Active shoulder flexion: one arm raised forward, the camera beside the patient (Phase 10.1,
+# the second option). The arm chosen in the plan is the one nearest the camera; its angle with
+# the trunk line on the same side is measured in the image, which is the plane of the movement.
+# Thresholds are those of config/exercise_config.yaml, then the patient's plan for this exercise.
+id: flexion
+names:
+  fr: "Flexion de l'épaule"
+  en: "Shoulder flexion"
+short:
+  fr: "Bras devant"
+  en: "Arm forward"
+camera_view: side
+measured_angle: flexion
+arms: one
+willy_demo: raise_forward

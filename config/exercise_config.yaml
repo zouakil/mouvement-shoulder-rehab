@@ -1,0 +1,125 @@
+# ==============================================================================
+# SHOULDER REHABILITATION CONFIGURATION: ACTIVE SHOULDER ABDUCTION
+# ==============================================================================
+# NOTE FOR ENGINEERING & CLINICAL EVALUATION:
+# All values below are PLACEHOLDERS designed for prototype testing and algorithm
+# verification. They are NOT clinically validated medical thresholds.
+# Every parameter must be reviewed and confirmed with a qualified physiotherapist
+# before any testing with clinical subjects or actual patients.
+# ==============================================================================
+
+pose:
+  model: full                    # full = default; lite for slower PCs; heavy is optional
+  num_poses: 2                   # 2: keep following the patient when someone walks behind; 1: faster
+  side_model: heavy              # side-on flexion: heavy sees a body in profile far better (~17 fps); full if absent
+
+audio:
+  backend: edge                   # HD conversational neural voices (with local cache + Piper offline fallback)
+  voice: fr_FR-tom-medium         # Male French Piper voice (offline fallback)
+  voice_en: en_US-ryan-medium     # Male English Piper voice (offline fallback)
+  edge_voice: fr-FR-EloiseNeural
+  edge_voice_en: en-US-AnaNeural
+  length_scale: 1.30              # Slower French voice; greater = slower
+  volume: 0.85
+  speech_rate: 130                # Used only by the Windows voice fallback
+  min_interval_sec: 5.0           # Smooth spacing between spoken cues
+  repeat_cooldown_sec: 15.0
+  guidance_mode: complete         # Speak phase instructions, framing fixes, and rep feedback
+  warning_persistence_sec: 1.2    # Ignore brief posture flickers
+  announce_every_reps: 1          # Announce every completed repetition
+  willy_pitch: 1.45               # Willy's cartoon voice ("Cartoon buddy"); 1.0 = natural voice
+
+camera:
+  index: 0                       # Select an external/virtual wide camera with 1, 2, etc.
+  width: 1280                    # Requested uncropped capture; device chooses supported modes
+  height: 720
+  fps: 30
+  zoom: null                     # Optional device-native zoom; cannot widen the physical lens
+
+exercise_metadata:
+  name: "Active Shoulder Abduction"
+  french_name: "Abduction Active de l'Epaule"
+  plane_of_motion: "frontal"
+  target_joint: "glenohumeral"
+
+# ------------------------------------------------------------------------------
+# Biomechanical Thresholds (PLACEHOLDERS)
+# ------------------------------------------------------------------------------
+thresholds:
+  # Abduction Angle (degrees)
+  # Measured between the trunk spine vector (shoulder -> hip) and arm vector (shoulder -> elbow/wrist).
+  abduction:
+    rest_threshold_deg: 25.0       # Arm is considered at resting position below this angle
+    rising_start_deg: 32.0         # Threshold to enter RISING phase (hysteresis threshold)
+    target_min_deg: 80.0           # Minimum elevation required for repetition target completion
+    target_max_deg: 100.0          # Upper bound for standard horizontal abduction range
+    overshoot_warn_deg: 110.0      # Warning if patient raises too high without authorization
+
+  # Compensatory Movements
+  compensation:
+    # Trunk Lean (degrees deviation from gravity vertical)
+    max_trunk_lean_deg: 10.0       # Torso line relative to vertical (compensation flag if exceeded)
+
+    # Shoulder Shrug (normalized ratio)
+    # Ratio = (baseline_ear_shoulder_dist - current_ear_shoulder_dist) / baseline_shoulder_width
+    max_shrug_ratio: 0.12          # Elevation of clavicle/shoulder toward ear relative to baseline
+
+    # Elbow Extension (degrees)
+    # 180 degrees corresponds to a completely straight arm.
+    min_elbow_angle_deg: 155.0     # Arm must remain extended (flagged if elbow bends excessively)
+
+    # 3D Out-of-Plane Forward Drift (degrees)
+    # Measured using MediaPipe world landmarks depth deviation from torso coronal plane.
+    max_anterior_drift_deg: 25.0   # Arm drifting forward into antépulsion/flexion (compensation if exceeded)
+
+    # Both arms together (config/exercises/both_arms.yaml): difference between the two arms (degrees)
+    max_asymmetry_deg: 15.0        # More than this between the arms: "same height" cue and a flagged movement
+
+    # Motor Smoothness & Fluidity Score (percentage)
+    # Derived from Normalized Jerk (third derivative of angular displacement).
+    min_fluidity_pct: 60.0         # Experimental proxy threshold, not a fatigue diagnosis
+    evaluate_fluidity: false      # Requires validation before use as a grading criterion
+
+  # Phase Timing & Speed (seconds)
+  timing:
+    min_concentric_time_sec: 1.0   # Raising speed minimum (guards against ballistic/jerking movement)
+    max_concentric_time_sec: 4.5   # Raising speed maximum (guards against stalled motion)
+    min_hold_time_sec: 0.5         # Required isometric hold duration at peak abduction
+    min_eccentric_time_sec: 1.0    # Lowering speed minimum (controlled descent)
+    max_eccentric_time_sec: 4.5    # Lowering speed maximum
+
+# ------------------------------------------------------------------------------
+# Signal Processing & Landmark Quality
+# ------------------------------------------------------------------------------
+filtering:
+  # Exponential Moving Average smoothing factor: smoothed = alpha * raw + (1 - alpha) * prev
+  # Lower values = smoother but more lag; higher values = more responsive but more jitter.
+  ema_alpha: 0.35
+  # Minimum visibility score from MediaPipe Pose landmark output (range 0.0 - 1.0)
+  min_landmark_visibility: 0.45
+  tracking_reset_sec: 0.75        # Long gaps discard an unfinished attempt; return to rest to restart
+  max_turn_depth_ratio: 0.40     # Face-the-camera check: shoulders' depth gap / their distance (about 24 deg)
+  min_facing_ratio: 0.85         # Face-the-camera check without depth: width / torso height vs calibration (about 32 deg)
+
+# ------------------------------------------------------------------------------
+# Calibration Settings
+# ------------------------------------------------------------------------------
+calibration:
+  # Duration in seconds the user stands upright in neutral rest position
+  duration_sec: 3.0
+  # Stability check: standard deviation of shoulder position must stay below this pixel ratio
+  max_variance_ratio: 0.05
+
+# Gentle stop rules (values to confirm with a physiotherapist). The longest session and the pain
+# bands are in each patient's plan (physio settings in the app).
+safety:
+  fatigue_drop_deg: 15.0       # last reps peak this much lower than the first ones: Willy suggests a break
+  fatigue_window_reps: 3       # how many first and last reps are compared
+  compensation_streak: 3       # reps in a row with compensations before Willy suggests a break
+  fatigue_cooldown_sec: 180.0  # at most one break suggestion per 3 minutes
+  max_pain_stops: 2            # pressing "J'ai mal" this many times in one session ends it kindly
+
+# Speed (see python app_live_cv.py --debug for the time of each stage).
+performance:
+  pose_thread: true      # camera and pose model in their own thread; false = one loop (fallback)
+  auto_lite_fps: 15.0    # with the full model below this pose rate, switch to lite (0 = never)

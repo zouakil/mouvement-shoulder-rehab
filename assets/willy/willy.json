@@ -1,0 +1,412 @@
+{
+ "canvas": [
+  560,
+  588
+ ],
+ "layers": {
+  "head_open_smile": [
+   137,
+   25
+  ],
+  "head_open_smile_lookL": [
+   140,
+   25
+  ],
+  "head_open_smile_lookR": [
+   140,
+   25
+  ],
+  "head_open_talk1": [
+   137,
+   25
+  ],
+  "head_open_talk1_lookL": [
+   140,
+   25
+  ],
+  "head_open_talk1_lookR": [
+   140,
+   25
+  ],
+  "head_open_talk2": [
+   137,
+   25
+  ],
+  "head_open_talk2_lookL": [
+   140,
+   25
+  ],
+  "head_open_talk2_lookR": [
+   140,
+   25
+  ],
+  "head_blink_smile": [
+   137,
+   25
+  ],
+  "head_blink_smile_lookL": [
+   140,
+   25
+  ],
+  "head_blink_smile_lookR": [
+   140,
+   25
+  ],
+  "head_blink_talk1": [
+   137,
+   25
+  ],
+  "head_blink_talk1_lookL": [
+   140,
+   25
+  ],
+  "head_blink_talk1_lookR": [
+   140,
+   25
+  ],
+  "head_blink_talk2": [
+   137,
+   25
+  ],
+  "head_blink_talk2_lookL": [
+   140,
+   25
+  ],
+  "head_blink_talk2_lookR": [
+   140,
+   25
+  ],
+  "head_happy_smile": [
+   137,
+   25
+  ],
+  "head_happy_smile_lookL": [
+   140,
+   25
+  ],
+  "head_happy_smile_lookR": [
+   140,
+   25
+  ],
+  "head_happy_talk1": [
+   137,
+   25
+  ],
+  "head_happy_talk1_lookL": [
+   140,
+   25
+  ],
+  "head_happy_talk1_lookR": [
+   140,
+   25
+  ],
+  "head_happy_talk2": [
+   137,
+   25
+  ],
+  "head_happy_talk2_lookL": [
+   140,
+   25
+  ],
+  "head_happy_talk2_lookR": [
+   140,
+   25
+  ],
+  "body": [
+   168,
+   280
+  ],
+  "armL_000": [
+   122,
+   328
+  ],
+  "armL_010": [
+   104,
+   327
+  ],
+  "armL_020": [
+   87,
+   328
+  ],
+  "armL_030": [
+   65,
+   328
+  ],
+  "armL_040": [
+   45,
+   329
+  ],
+  "armL_050": [
+   29,
+   329
+  ],
+  "armL_060": [
+   17,
+   329
+  ],
+  "armL_070": [
+   9,
+   330
+  ],
+  "armL_080": [
+   6,
+   330
+  ],
+  "armL_090": [
+   8,
+   320
+  ],
+  "armL_100": [
+   14,
+   302
+  ],
+  "armL_110": [
+   23,
+   285
+  ],
+  "armL_120": [
+   35,
+   263
+  ],
+  "armL_130": [
+   49,
+   244
+  ],
+  "armL_140": [
+   68,
+   228
+  ],
+  "armL_150": [
+   89,
+   216
+  ],
+  "armL_160": [
+   111,
+   208
+  ],
+  "armL_wave_-40": [
+   54,
+   256
+  ],
+  "armL_wave_-20": [
+   67,
+   232
+  ],
+  "armL_wave_+00": [
+   89,
+   216
+  ],
+  "armL_wave_+20": [
+   108,
+   210
+  ],
+  "armL_wave_+40": [
+   117,
+   215
+  ],
+  "armR_000": [
+   363,
+   328
+  ],
+  "armR_010": [
+   362,
+   327
+  ],
+  "armR_020": [
+   362,
+   328
+  ],
+  "armR_030": [
+   361,
+   328
+  ],
+  "armR_040": [
+   361,
+   329
+  ],
+  "armR_050": [
+   361,
+   329
+  ],
+  "armR_060": [
+   360,
+   329
+  ],
+  "armR_070": [
+   360,
+   330
+  ],
+  "armR_080": [
+   360,
+   330
+  ],
+  "armR_090": [
+   360,
+   320
+  ],
+  "armR_100": [
+   360,
+   302
+  ],
+  "armR_110": [
+   360,
+   285
+  ],
+  "armR_120": [
+   361,
+   263
+  ],
+  "armR_130": [
+   361,
+   244
+  ],
+  "armR_140": [
+   361,
+   228
+  ],
+  "armR_150": [
+   362,
+   216
+  ],
+  "armR_160": [
+   362,
+   208
+  ],
+  "armR_wave_-40": [
+   362,
+   256
+  ],
+  "armR_wave_-20": [
+   362,
+   232
+  ],
+  "armR_wave_+00": [
+   362,
+   216
+  ],
+  "armR_wave_+20": [
+   362,
+   210
+  ],
+  "armR_wave_+40": [
+   362,
+   215
+  ],
+  "side_body": [
+   173,
+   280
+  ],
+  "side_head_open_smile": [
+   156,
+   25
+  ],
+  "side_head_open_talk1": [
+   156,
+   25
+  ],
+  "side_head_open_talk2": [
+   156,
+   25
+  ],
+  "side_head_blink_smile": [
+   157,
+   25
+  ],
+  "side_head_blink_talk1": [
+   157,
+   25
+  ],
+  "side_head_blink_talk2": [
+   157,
+   25
+  ],
+  "side_head_happy_smile": [
+   157,
+   25
+  ],
+  "side_head_happy_talk1": [
+   157,
+   25
+  ],
+  "side_head_happy_talk2": [
+   157,
+   25
+  ],
+  "side_armR_000": [
+   243,
+   340
+  ],
+  "side_armR_010": [
+   225,
+   341
+  ],
+  "side_armR_020": [
+   204,
+   341
+  ],
+  "side_armR_030": [
+   182,
+   341
+  ],
+  "side_armR_040": [
+   162,
+   341
+  ],
+  "side_armR_050": [
+   146,
+   342
+  ],
+  "side_armR_060": [
+   134,
+   342
+  ],
+  "side_armR_070": [
+   127,
+   342
+  ],
+  "side_armR_080": [
+   124,
+   342
+  ],
+  "side_armR_090": [
+   123,
+   340
+  ],
+  "side_armR_100": [
+   126,
+   322
+  ],
+  "side_armR_110": [
+   134,
+   302
+  ],
+  "side_armR_120": [
+   146,
+   280
+  ],
+  "side_armR_130": [
+   162,
+   261
+  ],
+  "side_armR_140": [
+   181,
+   245
+  ],
+  "side_armR_150": [
+   203,
+   233
+  ],
+  "side_armR_160": [
+   220,
+   226
+  ]
+ },
+ "neck": [
+  280,
+  305.40124905173417
+ ],
+ "feet": [
+  280,
+  576.1809140304204
+ ]
+}

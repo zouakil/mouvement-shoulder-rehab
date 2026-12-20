@@ -1,0 +1,1336 @@
+# Everything Willy says, in English and French.
+#
+# Source: the doc "Willy: onboarding scenarios and lines (EN/FR)". Change the wording here,
+# never in the Python code. Each line has:
+#   moment  when it plays (documentation only)
+#   anim    Willy's animation: wave, idle, point, demo, nod, cheer, calm, mirror
+#   en, fr  the line; {n}, {k}, {c}, {name}, {tip}/{conseil} are filled in by the app,
+#           and {a / b} picks one option (for example {right / left})
+#   one     optional singular form, used when the count is 1
+#
+# French uses "vous" and avoids words that change with the patient's gender.
+
+# --- Scenario 1: welcome and language (home screen) ---------------------------------
+S1.01:
+  moment: App opens
+  anim: wave
+  en: "Hi! I'm Willy."
+  fr: "Bonjour ! Je suis Willy."
+S1.02:
+  moment: Language buttons appear
+  anim: point
+  en: "Which language do you prefer?"
+  fr: "Quelle langue préférez-vous ?"
+S1.03:
+  moment: Language chosen
+  anim: nod
+  en: "Great, let's continue in English."
+  fr: "Parfait, on continue en français."
+S1.04:
+  moment: First use detected
+  anim: idle
+  en: "I'm your rehab buddy. I'll help you do your shoulder exercise safely."
+  fr: "Je suis votre compagnon de rééducation. Je vais vous aider à faire votre exercice d'épaule en sécurité."
+S1.05:
+  moment: Tour offer (the express tour comes first)
+  anim: point
+  en: "It's your first time here: let me give you an express tour, about a minute."
+  fr: "C'est votre première visite : je vous propose une visite express, environ une minute."
+S1.06:
+  moment: Tour buttons appear (Skip, Full tour, Express tour)
+  anim: idle
+  en: "The full tour takes about 7 minutes. You can watch it later from Help."
+  fr: "La visite complète prend environ 7 minutes. Vous pourrez la revoir depuis Aide."
+S1.07:
+  moment: Patient skips
+  anim: wave
+  en: "No problem! Press Help whenever you want the tour."
+  fr: "Pas de souci ! Appuyez sur Aide quand vous voulez la visite."
+S1.08:
+  moment: Patient starts the tour
+  anim: cheer
+  en: "Let's go!"
+  fr: "C'est parti !"
+
+# --- Scenario 2: safety and privacy (cannot be skipped) ------------------------------
+S2.01:
+  moment: Step opens
+  anim: calm
+  en: "Before we start, two quick safety rules."
+  fr: "Avant de commencer, deux règles de sécurité."
+S2.02:
+  moment: Rule 1
+  anim: calm
+  en: "Move gently. A light stretch is fine, but never push into pain."
+  fr: "Bougez doucement. Un léger étirement, c'est normal, mais jamais jusqu'à la douleur."
+S2.03:
+  moment: Rule 2, the Pause button glows
+  anim: point
+  en: "If you feel sharp pain, dizziness or shortness of breath, stop and press Pause."
+  fr: "Si vous ressentez une douleur vive, un vertige ou un essoufflement, arrêtez-vous et appuyez sur Faire une pause."
+S2.04:
+  moment: Role
+  anim: idle
+  en: "Your physiotherapist's advice comes first. I guide you; I don't replace them."
+  fr: "Les conseils de votre kinésithérapeute passent en premier. Je vous guide, je ne le remplace pas."
+S2.05:
+  moment: Camera promise
+  anim: idle
+  en: "I use the camera only to see your arm. The video stays on this computer."
+  fr: "J'utilise la caméra seulement pour voir votre bras. La vidéo reste sur cet ordinateur."
+S2.06:
+  moment: Confirm button appears
+  anim: nod
+  en: "Is that all clear?"
+  fr: "C'est clair pour vous ?"
+S2.07:
+  moment: Patient confirms
+  anim: nod
+  en: "Thank you!"
+  fr: "Merci !"
+
+# --- Scenario 3: profile setup --------------------------------------------------------
+S3.01:
+  moment: Step opens
+  anim: idle
+  en: "Let's set things up for you."
+  fr: "Réglons l'application pour vous."
+S3.02:
+  moment: Name field appears
+  anim: point
+  en: "What should I call you? You can skip this."
+  fr: "Comment dois-je vous appeler ? Vous pouvez passer cette étape."
+S3.03:
+  moment: Name entered
+  anim: wave
+  en: "Nice to meet you, {name}!"
+  fr: "Enchanté, {name} !"
+S3.04:
+  moment: Arm buttons glow
+  anim: point
+  en: "Which shoulder are we working on?"
+  fr: "Quelle épaule allons-nous travailler ?"
+S3.05:
+  moment: Arm chosen
+  anim: nod
+  en: "Got it: your {right / left} arm."
+  fr: "C'est noté : votre bras {droit / gauche}."
+S3.07:
+  moment: Sound check plays
+  anim: idle
+  en: "Can you hear me well? If not, turn up your computer's volume."
+  fr: "Vous m'entendez bien ? Sinon, montez le volume de votre ordinateur."
+S3.08:
+  moment: Sound button glows
+  anim: point
+  en: "This button turns my voice on or off."
+  fr: "Ce bouton active ou coupe ma voix."
+S3.09:
+  moment: Sound turned off
+  anim: calm
+  en: "OK, I'll stay quiet. My words stay in my bubble."
+  fr: "D'accord, je me tais. Mes phrases restent dans ma bulle."
+S3.10:
+  moment: Step done
+  anim: cheer
+  en: "All set!"
+  fr: "Tout est prêt !"
+S3.11:
+  moment: Guide silhouette sex choice
+  anim: point
+  en: "Choose your guide silhouette."
+  fr: "Choisissez votre silhouette guide."
+
+# --- Scenario 4: camera and placement -------------------------------------------------
+S4.01:
+  moment: Camera view opens
+  anim: point
+  en: "Now let's set up the camera."
+  fr: "Maintenant, réglons la caméra."
+S4.02:
+  moment: Framing
+  anim: idle
+  en: "Step back until your head, shoulders, elbows and hips are on screen."
+  fr: "Reculez jusqu'à voir votre tête, vos épaules, vos coudes et vos hanches à l'écran."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Stand side-on, about 2 metres away, with your whole arm and hip on screen."
+    fr: "Placez-vous de profil, à 2 mètres environ, le bras et la hanche bien visibles."
+S4.03:
+  moment: Lighting
+  anim: idle
+  en: "Make sure the room is bright, with no strong light behind you."
+  fr: "Vérifiez que la pièce est bien éclairée, sans forte lumière derrière vous."
+S4.04:
+  moment: Silhouette appears
+  anim: point
+  en: "See this blue shape? Stand so your upper body fits inside it."
+  fr: "Vous voyez cette forme bleue ? Placez-vous pour que le haut de votre corps rentre dedans."
+  forward:  # the side silhouette, camera beside the patient (13 December)
+    en: "See this blue shape? Stand side-on so your upper body fits inside it."
+    fr: "Vous voyez cette forme bleue ? Placez-vous de profil pour que le haut de votre corps rentre dedans."
+S4.05:
+  moment: Too far
+  anim: point
+  en: "Come a little closer."
+  fr: "Approchez-vous un peu."
+  forward:  # side-on, "closer" alone could read as a step forward
+    en: "Come a little closer to the camera."
+    fr: "Approchez-vous un peu de la caméra."
+S4.06:
+  moment: Too close
+  anim: point
+  en: "Take a small step back."
+  fr: "Reculez d'un petit pas."
+  forward:  # side-on, a step back would move across the picture, not away from the camera
+    en: "Move a little further from the camera."
+    fr: "Éloignez-vous un peu de la caméra."
+S4.07:
+  moment: Off to one side
+  anim: point
+  en: "Move a little to your {left / right}."
+  fr: "Décalez-vous un peu vers votre {gauche / droite}."
+  forward:  # side-on, moving across the picture is a step forward or back
+    en: "Take a small step {forward / back}."
+    fr: "{Avancez / Reculez} d'un petit pas."
+S4.08:
+  moment: Camera too high or low
+  anim: point
+  en: "{Raise / Lower} the camera a little."
+  fr: "{Montez / Baissez} un peu la caméra."
+S4.09:
+  moment: Outline turns green
+  anim: cheer
+  en: "Perfect, that's the right spot!"
+  fr: "Parfait, c'est la bonne position !"
+S4.10:
+  moment: Silhouette button glows
+  anim: point
+  en: "This button shows or hides the silhouette whenever you like."
+  fr: "Ce bouton affiche ou masque la silhouette quand vous voulez."
+S4.11:
+  moment: Nobody seen for 10 s
+  anim: calm
+  en: "I can't see you yet. Check that the camera is on and facing you."
+  fr: "Je ne vous vois pas encore. Vérifiez que la caméra est allumée et tournée vers vous."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "I can't see you yet. Check that the camera is on and beside you."
+    fr: "Je ne vous vois pas encore. Vérifiez que la caméra est allumée et placée à côté de vous."
+
+# --- Scenario 5: screen tour ------------------------------------------------------------
+S4.12:
+  moment: Camera beside the patient (arm forward), before the side silhouette
+  anim: point
+  en: "Put the camera beside you, at shoulder height."
+  fr: "Posez la caméra à côté de vous, à hauteur d'épaule."
+S5.01:
+  moment: Session screen opens, screen dims
+  anim: wave
+  en: "Let me show you around the screen."
+  fr: "Je vous fais visiter l'écran."
+S5.02:
+  moment: Top bar lights up
+  anim: point
+  en: "Up here are the settings you chose: arm and sound."
+  fr: "En haut, les réglages que vous avez choisis : bras et son."
+S5.03:
+  moment: Arm buttons glow
+  anim: point
+  en: "The arm can only be changed before you start or during a pause."
+  fr: "Le bras se change seulement avant de commencer ou pendant une pause."
+S5.07:
+  moment: Full-screen button glows
+  anim: point
+  en: "This button shows the camera full screen, so you see yourself better."
+  fr: "Ce bouton affiche la caméra en plein écran, pour mieux vous voir."
+S5.08:
+  moment: Guidance text lights up
+  anim: point
+  en: "Here, read what to do at each moment."
+  fr: "Ici, lisez ce qu'il faut faire à chaque instant."
+S5.09:
+  moment: Repetition counter lights up
+  anim: point
+  en: "This big number counts your movements, once your arm is back down."
+  fr: "Ce grand chiffre compte vos mouvements, une fois le bras redescendu."
+S5.10:
+  moment: Progress line lights up
+  anim: point
+  en: "This little line fills up during setup, then while you hold."
+  fr: "Cette petite ligne se remplit pendant le réglage, puis pendant le maintien."
+S5.11:
+  moment: Step strip lights up
+  anim: point
+  en: "Down here are the four steps. The current one is underlined."
+  fr: "En bas, les quatre étapes. L'étape en cours est soulignée."
+S5.12:
+  moment: Result line lights up
+  anim: point
+  en: "After each movement, a short note appears just below."
+  fr: "Après chaque mouvement, une courte note apparaît juste en dessous."
+S5.13:
+  moment: Main button glows
+  anim: point
+  en: "This big button starts the session, pauses it and resumes it."
+  fr: "Ce grand bouton lance la séance, la met en pause et la reprend."
+S5.14:
+  moment: Finish button glows
+  anim: point
+  en: "This one ends the session and shows your results."
+  fr: "Celui-ci termine la séance et affiche votre bilan."
+S5.15:
+  moment: Measurements button glows
+  anim: point
+  en: "This one shows the detailed measurements, if you'd like to see them."
+  fr: "Celui-ci affiche les mesures détaillées, si vous voulez les voir."
+S5.16:
+  moment: Help button glows
+  anim: point
+  en: "Not sure? Open the help. You can replay this tour from there."
+  fr: "Un doute ? Ouvrez l'aide. Vous pourrez y revoir cette visite."
+S5.17:
+  moment: Close button glows
+  anim: point
+  en: "And this one closes the app when you're done."
+  fr: "Et celui-ci ferme l'application quand vous avez fini."
+S5.18:
+  moment: Willy's corner lights up
+  anim: wave
+  en: "And I stay right here, moving with you."
+  fr: "Et moi, je reste ici, à bouger avec vous."
+S5.19:
+  moment: Screen back to normal
+  anim: cheer
+  en: "That's the whole screen. Now, let me show you the movement!"
+  fr: "Voilà pour l'écran. Maintenant, je vous montre le mouvement !"
+
+# --- Scenario 6: exercise demo ----------------------------------------------------------
+S6.01:
+  moment: Willy steps forward
+  anim: point
+  en: "Here is your exercise: raising your arm out to the side."
+  fr: "Voici votre exercice : lever le bras sur le côté."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Here is your exercise: raising both arms out to the sides."
+    fr: "Voici votre exercice : lever les deux bras sur les côtés."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Here is your exercise: raising your arm forward."
+    fr: "Voici votre exercice : lever le bras devant vous."
+S6.02:
+  moment: "Demo pose: rest"
+  anim: demo
+  en: "Start with your arm relaxed along your body."
+  fr: "Commencez le bras détendu, le long du corps."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Start with your arms relaxed along your body."
+    fr: "Commencez les bras détendus, le long du corps."
+S6.03:
+  moment: "Demo pose: rising"
+  anim: demo
+  en: "Raise it slowly out to the side, elbow straight."
+  fr: "Levez-le lentement sur le côté, coude tendu."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Raise them slowly out to the sides, together, elbows straight."
+    fr: "Levez-les lentement sur les côtés, en même temps, coudes tendus."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Raise it slowly in front of you, elbow straight."
+    fr: "Levez-le lentement devant vous, coude tendu."
+S6.04:
+  moment: Shoulder highlighted
+  anim: demo
+  en: "Keep your shoulder low. Don't lift it toward your ear."
+  fr: "Gardez l'épaule basse, sans la remonter vers l'oreille."
+S6.05:
+  moment: Trunk highlighted
+  anim: demo
+  en: "Keep your body straight, without leaning to the other side."
+  fr: "Gardez le buste droit, sans pencher de l'autre côté."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Keep your body straight, without leaning back."
+    fr: "Gardez le buste droit, sans vous pencher en arrière."
+S6.06:
+  moment: Arm highlighted
+  anim: demo
+  en: "Keep your arm out to the side, not in front of you."
+  fr: "Gardez le bras sur le côté, pas devant vous."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms out to the sides, not in front of you."
+    fr: "Gardez les bras sur les côtés, pas devant vous."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Keep your arm straight in front of you, not out to the side."
+    fr: "Gardez le bras bien devant vous, pas sur le côté."
+S6.07:
+  moment: "Demo pose: hold at shoulder height"
+  anim: demo
+  en: "Stop at about shoulder height. That's your target zone."
+  fr: "Arrêtez-vous à peu près à hauteur d'épaule : c'est votre zone cible."
+S6.08:
+  moment: Hold
+  anim: demo
+  en: "Hold it there for a short moment."
+  fr: "Tenez la position un court instant."
+S6.09:
+  moment: "Demo pose: lowering"
+  anim: demo
+  en: "Then lower your arm slowly, all the way down."
+  fr: "Puis redescendez lentement le bras, jusqu'en bas."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Then lower your arms slowly, all the way down."
+    fr: "Puis redescendez lentement les bras, jusqu'en bas."
+S6.10:
+  moment: Back at rest
+  anim: nod
+  en: "Arm back down: that movement counts."
+  fr: "Bras redescendu : ce mouvement compte."
+S6.11:
+  moment: Full movement at tempo
+  anim: demo
+  en: "Count to two going up, hold briefly, then count to two going down."
+  fr: "Montez en comptant jusqu'à deux, tenez, puis redescendez en comptant jusqu'à deux."
+S6.12:
+  moment: Willy counts during the loop
+  anim: demo
+  en: "One… two… hold… one… two."
+  fr: "Un… deux… on tient… un… deux."
+S6.13:
+  moment: Loop ends
+  anim: calm
+  en: "Move gently. If it hurts, stop and rest."
+  fr: "Bougez en douceur. Si ça fait mal, arrêtez-vous et reposez-vous."
+S6.14:
+  moment: After the demonstration
+  anim: nod
+  en: "I'll do it with you every time."
+  fr: "Je le ferai avec vous à chaque fois."
+S6.15:
+  moment: Watch again and Next appear
+  anim: cheer
+  en: "Your turn now!"
+  fr: "À vous maintenant !"
+
+# --- Scenario 7: calibration and first guided movements --------------------------------
+S7.01:
+  moment: Main button glows
+  anim: point
+  en: "Whenever you like, press this button to start."
+  fr: "Quand vous voulez, appuyez sur ce bouton pour commencer."
+S7.02:
+  moment: Calibration starts
+  anim: calm
+  en: "First, keep your arm down and still for a few seconds."
+  fr: "D'abord, gardez le bras baissé et immobile quelques secondes."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "First, keep your arms down and still for a few seconds."
+    fr: "D'abord, gardez les bras baissés et immobiles quelques secondes."
+S7.03:
+  moment: Progress line fills
+  anim: idle
+  en: "I'm learning your posture. Watch the little line fill up."
+  fr: "J'apprends votre posture. Regardez la petite ligne se remplir."
+S7.04:
+  moment: Shoulders found, elbow missing
+  anim: point
+  en: "I can see your shoulders. Now show me your elbow too."
+  fr: "Je vois vos épaules. Montrez-moi aussi votre coude."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "I can see your shoulders. Now show me both elbows too."
+    fr: "Je vois vos épaules. Montrez-moi aussi vos deux coudes."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "I can see your shoulder. Now show me your elbow too."
+    fr: "Je vois votre épaule. Montrez-moi aussi votre coude."
+S7.05:
+  moment: Arm raised during calibration
+  anim: calm
+  en: "Lower your arm first, then we'll begin."
+  fr: "Baissez d'abord le bras, puis nous commencerons."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Lower your arms first, then we'll begin."
+    fr: "Baissez d'abord les bras, puis nous commencerons."
+S7.06:
+  moment: Tracking lost
+  anim: calm
+  en: "I can't see you anymore. Show both shoulders and your elbow."
+  fr: "Je ne vous vois plus. Montrez vos deux épaules et votre coude."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "I can't see you anymore. Show both shoulders and both elbows."
+    fr: "Je ne vous vois plus. Montrez vos deux épaules et vos deux coudes."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "I can't see you anymore. Show your shoulder, elbow and hip."
+    fr: "Je ne vous vois plus. Montrez votre épaule, votre coude et votre hanche."
+S7.07:
+  moment: Calibration done
+  anim: nod
+  en: "All set! Let's do the first one together."
+  fr: "C'est réglé ! Faisons le premier ensemble."
+S7.08:
+  moment: Movement 1, at rest
+  anim: demo
+  en: "Slowly raise your arm out to the side."
+  fr: "Levez doucement le bras sur le côté."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Slowly raise both arms out to the sides."
+    fr: "Levez doucement les deux bras sur les côtés."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Slowly raise your arm in front of you."
+    fr: "Levez doucement le bras devant vous."
+S7.09:
+  moment: Movement 1, rising
+  anim: mirror
+  en: "Good, keep going up, gently."
+  fr: "Bien, continuez à monter, doucement."
+S7.10:
+  moment: Movement 1, close to the zone
+  anim: mirror
+  en: "Almost there. A little higher, without forcing."
+  fr: "Vous y êtes presque. Un peu plus haut, sans forcer."
+S7.11:
+  moment: Movement 1, in the zone
+  anim: mirror
+  en: "Right there! Hold it…"
+  fr: "Juste là ! Tenez…"
+S7.12:
+  moment: Movement 1, hold time reached
+  anim: nod
+  en: "And now, lower slowly."
+  fr: "Et maintenant, redescendez lentement."
+S7.13:
+  moment: Movement 1, lowering
+  anim: mirror
+  en: "Slowly… all the way down."
+  fr: "Doucement… jusqu'en bas."
+S7.14:
+  moment: Movement 1 counted, correct
+  anim: cheer
+  en: "One! That's exactly it."
+  fr: "Un ! C'est exactement ça."
+S7.15:
+  moment: Movement 1 counted, to correct
+  anim: nod
+  en: "One! Next time, {tip}."
+  fr: "Un ! La prochaine fois, {conseil}."
+S7.16:
+  moment: Movement 1 counted, not fully measured
+  anim: calm
+  en: "One! I couldn't check everything. Stay well in the frame."
+  fr: "Un ! Je n'ai pas pu tout vérifier. Restez bien dans l'image."
+S7.17:
+  moment: Movement 2 starts
+  anim: idle
+  en: "Let's do another one. This time, I'll say less."
+  fr: "On en fait un autre. Cette fois, je parle moins."
+S7.18:
+  moment: Movement 3 starts
+  anim: idle
+  en: "One more, at your own pace. I'm watching."
+  fr: "Encore un, à votre rythme. Je vous regarde."
+S7.19:
+  moment: Movement 3 counted
+  anim: cheer
+  en: "You've got it! Keep going at your own pace."
+  fr: "Vous avez compris ! Continuez à votre rythme."
+
+# --- Scenario 8: pause, finish, results and closing (first time each) ------------------
+S8.01:
+  moment: Movement 4 counted, Pause button glows
+  anim: point
+  en: "Need a break? Press this button anytime."
+  fr: "Besoin d'une pause ? Appuyez sur ce bouton quand vous voulez."
+S8.02:
+  moment: First pause
+  anim: calm
+  en: "Take your time. Nothing is counted during a pause."
+  fr: "Prenez votre temps. Rien n'est compté pendant la pause."
+S8.03:
+  moment: Paused for 10 s, main button glows
+  anim: point
+  en: "To carry on, press this button again."
+  fr: "Pour continuer, appuyez de nouveau sur ce bouton."
+S8.04:
+  moment: Movement 8 counted, Finish button glows
+  anim: point
+  en: "When you're done, this button ends the session."
+  fr: "Quand vous avez fini, ce bouton termine la séance."
+S8.05:
+  moment: Session finished
+  anim: cheer
+  en: "Well done! Your session is over."
+  fr: "Bravo ! Votre séance est terminée."
+S8.06:
+  moment: Result line lights up
+  anim: point
+  en: "You did {n} movements today."
+  fr: "Vous avez fait {n} mouvements aujourd'hui."
+  one:
+    en: "You did 1 movement today."
+    fr: "Vous avez fait 1 mouvement aujourd'hui."
+S8.07:
+  moment: Some movements not fully measured
+  anim: calm
+  en: "{k} of them couldn't be fully measured, often because of the framing."
+  fr: "{k} n'ont pas pu être entièrement mesurés, souvent à cause du cadrage."
+  one:
+    en: "1 of them couldn't be fully measured, often because of the framing."
+    fr: "1 n'a pas pu être entièrement mesuré, souvent à cause du cadrage."
+S8.08:
+  moment: At least one correct movement
+  anim: cheer
+  en: "{c} of them were spot on."
+  fr: "{c} étaient parfaits."
+  one:
+    en: "1 of them was spot on."
+    fr: "1 était parfait."
+S8.09:
+  moment: Most frequent error
+  anim: point
+  en: "Your tip for next time: {tip}."
+  fr: "Votre conseil pour la prochaine fois : {conseil}."
+S8.10:
+  moment: Measurements button glows
+  anim: point
+  en: "For the details, this button shows your measurements."
+  fr: "Pour les détails, ce bouton affiche vos mesures."
+S8.11:
+  moment: New session button glows
+  anim: point
+  en: "If your plan includes another set, this button starts a new session."
+  fr: "Si votre programme prévoit une autre série, ce bouton lance une nouvelle séance."
+S8.12:
+  moment: After the results
+  anim: wave
+  en: "Next time, I'll just say hello and we'll get to work."
+  fr: "La prochaine fois, je vous dis bonjour et on s'y met."
+S8.13:
+  moment: After the results
+  anim: point
+  en: "You can replay the tour anytime from the help."
+  fr: "Vous pouvez revoir la visite à tout moment depuis l'aide."
+S8.14:
+  moment: Close button pressed
+  anim: wave
+  en: "Rest well, and see you next session!"
+  fr: "Reposez-vous bien, et à la prochaine séance !"
+
+# --- Everyday: opening the app ----------------------------------------------------------
+E1.01:
+  moment: App opens (morning, afternoon, evening)
+  anim: wave
+  en: "{Good morning / Good afternoon / Good evening}! Shall we do your exercises?"
+  fr: "{Bonjour / Bonjour / Bonsoir} ! On fait vos exercices ?"
+E1.02:
+  moment: Last session was yesterday
+  anim: nod
+  en: "Good to see you again. Same exercise as last time."
+  fr: "Content de vous revoir. Même exercice que la dernière fois."
+E1.03:
+  moment: No session for 3 days or more
+  anim: calm
+  en: "It's been a few days. Let's start gently."
+  fr: "Cela fait quelques jours. Reprenons en douceur."
+E1.04:
+  moment: A session was already done today
+  anim: calm
+  en: "You've already done today's session. Check your plan before doing more."
+  fr: "Vous avez déjà fait la séance du jour. Vérifiez votre programme avant d'en refaire une."
+E1.05:
+  moment: Language switched
+  anim: idle
+  en: "I'll speak English from now on."
+  fr: "Je parle français à partir de maintenant."
+E1.06:
+  moment: Several days in a row
+  anim: cheer
+  en: "{n} days in a row. Great job!"
+  fr: "{n} jours d'affilée. Bravo !"
+
+# --- Everyday: pain check (proposed, not used by the app yet) -------------------------
+E2.01:
+  moment: Before the main button
+  anim: calm
+  en: "Before we start: how is your shoulder today?"
+  fr: "Avant de commencer : comment va votre épaule aujourd'hui ?"
+E2.02:
+  moment: 0 to 10 scale appears
+  anim: point
+  en: "Choose a score from 0, no pain, to 10, the worst possible."
+  fr: "Choisissez une note de 0, aucune douleur, à 10, la pire possible."
+E2.03:
+  moment: Low score
+  anim: nod
+  en: "Thank you. Let's go, gently."
+  fr: "Merci. On y va, en douceur."
+E2.04:
+  moment: Medium score
+  anim: calm
+  en: "Let's go easy today. Stop if the pain increases."
+  fr: "Allons-y doucement aujourd'hui. Arrêtez si la douleur augmente."
+E2.05:
+  moment: High score
+  anim: calm
+  en: "That's a lot of pain. Better to skip today's session."
+  fr: "C'est une forte douleur. Mieux vaut ne pas faire la séance aujourd'hui."
+E2.06:
+  moment: After E2.05
+  anim: calm
+  en: "Please tell your physiotherapist about it."
+  fr: "Parlez-en à votre kinésithérapeute, s'il vous plaît."
+E2.07:
+  moment: It hurts / J'ai mal pressed during a session
+  anim: calm
+  en: "Stop and rest your arm. I've paused the session."
+  fr: "Arrêtez-vous et reposez votre bras. J'ai mis la séance en pause."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Stop and rest your arms. I've paused the session."
+    fr: "Arrêtez-vous et reposez vos bras. J'ai mis la séance en pause."
+E2.08:
+  moment: After E2.07
+  anim: calm
+  en: "If the pain doesn't settle, contact your physiotherapist or doctor."
+  fr: "Si la douleur ne passe pas, contactez votre kinésithérapeute ou votre médecin."
+
+# --- Everyday: setup and framing --------------------------------------------------------
+E3.01:
+  moment: Setup, once per session
+  anim: calm
+  en: "Calibrating now. Keep your arm relaxed down and stay still until it starts."
+  fr: "Calibrage en cours. Gardez le bras baissé et restez immobile jusqu'au démarrage."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Calibrating now. Keep both arms down and stay still until it starts."
+    fr: "Calibrage en cours. Gardez les deux bras baissés et restez immobile au départ."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Calibrating sideways. Keep your arm relaxed down and stay still until it starts."
+    fr: "Calibrage de profil. Gardez le bras baissé et restez immobile jusqu'au démarrage."
+E3.02:
+  moment: Both shoulders needed
+  anim: point
+  en: "Show both shoulders and keep your arm at rest."
+  fr: "Montrez vos deux épaules et gardez le bras au repos."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Show both shoulders and keep your arms at rest."
+    fr: "Montrez vos deux épaules et gardez les bras au repos."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Stand side-on and keep your arm at rest."
+    fr: "Restez de profil et gardez le bras au repos."
+E3.03:
+  moment: Shoulders unclear
+  anim: point
+  en: "I can't quite see your shoulders. Adjust the framing a little."
+  fr: "Je ne distingue pas bien vos épaules. Ajustez légèrement le cadrage."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "I can't quite see your shoulder. Adjust the framing a little."
+    fr: "Je ne distingue pas bien votre épaule. Ajustez légèrement le cadrage."
+E3.04:
+  moment: Shoulders found, elbow missing
+  anim: point
+  en: "Ready. Now show the elbow of your working arm."
+  fr: "C'est prêt. Montrez maintenant le coude du bras suivi."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Ready. Now show both your elbows."
+    fr: "C'est prêt. Montrez maintenant vos deux coudes."
+E3.05:
+  moment: Arm up during calibration
+  anim: calm
+  en: "Keep your arm down while I get set up."
+  fr: "Gardez le bras baissé pendant le réglage."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms down while I get set up."
+    fr: "Gardez les bras baissés pendant le réglage."
+E3.06:
+  moment: Arm up before a movement
+  anim: calm
+  en: "Lower your arm first, then start the movement."
+  fr: "Baissez d'abord le bras, puis commencez la répétition."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Lower your arms first, then start the movement."
+    fr: "Baissez d'abord les bras, puis commencez la répétition."
+E3.07:
+  moment: Nobody detected
+  anim: calm
+  en: "I can't see you anymore. Adjust the framing to show your shoulders."
+  fr: "Je ne vous distingue plus. Ajustez le cadrage pour montrer vos épaules."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "I can't see you anymore. Adjust the framing to show your side."
+    fr: "Je ne vous distingue plus. Ajustez le cadrage pour montrer votre profil."
+E3.08:
+  moment: Shoulders and elbow needed
+  anim: point
+  en: "Show both shoulders and the elbow of your working arm."
+  fr: "Montrez les deux épaules et le coude du bras suivi."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Show both shoulders and both elbows."
+    fr: "Montrez les deux épaules et les deux coudes."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Show your shoulder, elbow and hip on the camera's side."
+    fr: "Montrez l'épaule, le coude et la hanche du côté de la caméra."
+E3.09:
+  moment: Nobody facing the camera
+  anim: point
+  en: "Stand facing the camera."
+  fr: "Placez-vous face à la caméra."
+
+# --- Everyday: during a movement --------------------------------------------------------
+E3.10:
+  moment: The free hand held above the head was recognised (hands-free control)
+  anim: nod
+  en: "Got it!"
+  fr: "C'est noté !"
+E3.11:
+  moment: Camera beside the patient, but the patient faces it (arm forward)
+  anim: point
+  en: "Turn sideways: the camera should see you side-on."
+  fr: "Tournez-vous de côté : la caméra doit vous voir de profil."
+E3.12:
+  moment: Camera beside the patient, the other arm nearest it (arm forward)
+  anim: point
+  en: "Turn around: your working arm should be nearest the camera."
+  fr: "Faites demi-tour : le bras travaillé doit être du côté de la caméra."
+E3.13:
+  moment: Shoulder or elbow of the camera's side not seen (arm forward)
+  anim: point
+  en: "Show your shoulder and elbow on the camera's side."
+  fr: "Montrez votre épaule et votre coude du côté de la caméra."
+E3.14:
+  moment: Setup starts, camera beside the patient (arm forward)
+  anim: calm
+  en: "Turn side-on, sitting or standing, arm relaxed down."
+  fr: "Placez-vous de profil, assis ou debout, le bras détendu."
+E3.15:
+  moment: Calibration finished normally
+  anim: cheer
+  en: "Calibrated! Raise your arm into the colored slice, hold, then lower slowly to count."
+  fr: "C'est réglé ! Levez le bras dans la zone colorée, tenez, puis redescendez pour compter."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Calibrated! Raise both arms into the colored slices, hold, then lower to count."
+    fr: "C'est réglé ! Levez les deux bras dans les zones, tenez, puis redescendez pour compter."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Calibrated! Raise your arm forward into the slice, hold, then lower to count."
+    fr: "C'est réglé ! Levez le bras devant dans la zone, tenez, puis redescendez pour compter."
+E3.16:
+  moment: Calibration tight or upper body partially out of frame
+  anim: point
+  en: "Keep your face, shoulders and elbow clearly visible so every movement counts properly."
+  fr: "Gardez votre visage, vos épaules et votre coude visibles pour bien compter."
+E4.01:
+  moment: Ready, arm at rest
+  anim: idle
+  en: "Whenever you like, gently raise your arm to the side."
+  fr: "Quand vous voulez, levez doucement le bras sur le côté."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Whenever you like, gently raise both arms to the sides."
+    fr: "Quand vous voulez, levez doucement les deux bras sur les côtés."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Whenever you like, gently raise your arm in front of you."
+    fr: "Quand vous voulez, levez doucement le bras devant vous."
+E4.02:
+  moment: Rising
+  anim: mirror
+  en: "Keep raising slowly toward the target slice, without forcing."
+  fr: "Montez doucement vers la zone cible, sans forcer."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep raising both arms slowly toward the target slices."
+    fr: "Montez doucement les deux bras vers les zones cibles."
+E4.03:
+  moment: Almost in the zone
+  anim: mirror
+  en: "Almost there! Lift a little higher into the colored slice."
+  fr: "Presque ! Montez encore un peu dans la zone colorée."
+E4.04:
+  moment: In the zone
+  anim: mirror
+  en: "You reached the slice! Hold steady here for a moment."
+  fr: "Vous êtes dans la zone ! Maintenez un petit instant."
+E4.05:
+  moment: Hold done
+  anim: nod
+  en: "Recorded! Lower your arm slowly."
+  fr: "Enregistré ! Redescendez le bras doucement."
+E4.06:
+  moment: Lowering
+  anim: calm
+  en: "Lower smoothly all the way back down to rest."
+  fr: "Redescendez lentement jusqu'à la position de repos."
+E4.07:
+  moment: Shoulder rising
+  anim: calm
+  en: "Keep your shoulder down, relaxed."
+  fr: "Gardez l'épaule basse, sans forcer."
+E4.08:
+  moment: Trunk leaning
+  anim: calm
+  en: "Keep your body upright."
+  fr: "Gardez le buste droit."
+E4.09:
+  moment: Elbow bending
+  anim: calm
+  en: "Keep your arm straight, but not stiff."
+  fr: "Gardez le bras tendu, sans le raidir."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms straight, but not stiff."
+    fr: "Gardez les bras tendus, sans les raidir."
+E4.10:
+  moment: Arm drifting forward
+  anim: calm
+  en: "Keep your arm out to the side."
+  fr: "Gardez le bras sur le côté du corps."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms out to the sides."
+    fr: "Gardez les bras sur les côtés du corps."
+E4.11:
+  moment: Too high
+  anim: calm
+  en: "A little lower. Come back into your target zone."
+  fr: "Un peu moins haut. Revenez doucement dans la zone cible."
+E4.12:
+  moment: Both arms, during the movement, more than 15 deg apart
+  anim: nod
+  en: "Raise both arms to the same height."
+  fr: "Montez les deux bras à la même hauteur."
+
+# --- Everyday: after each movement -------------------------------------------------------
+E5.01:
+  moment: Correct
+  anim: cheer
+  en: "Well done! Movement {n} is spot on."
+  fr: "Bravo ! Répétition {n} validée."
+E5.02:
+  moment: Correct, variant
+  anim: cheer
+  en: "Perfect, that's {n}!"
+  fr: "Parfait, et de {n} !"
+E5.03:
+  moment: Correct, variant
+  anim: cheer
+  en: "Nice and smooth. That's {n}!"
+  fr: "Bien fluide. Et de {n} !"
+E5.04:
+  moment: Not fully measured
+  anim: nod
+  en: "Movement {n} done, but part of your arm wasn't visible. Keep torso and elbow framed."
+  fr: "Répétition {n} incomplète. Gardez bien la tête, les épaules et le coude visibles."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Movement {n} counted, but incomplete. Keep your shoulder and elbow framed."
+    fr: "Répétition {n} incomplète. Gardez bien votre épaule et votre coude visibles."
+E5.05:
+  moment: To correct
+  anim: nod
+  en: "Movement {n} done. {Tip}"
+  fr: "Répétition {n} terminée. {Conseil}"
+E5.10:
+  moment: Too low
+  anim: nod
+  en: "Try to reach your target zone, without forcing."
+  fr: "Essayez de rejoindre votre zone cible, sans forcer."
+E5.11:
+  moment: Too high
+  anim: nod
+  en: "Don't raise it quite so high."
+  fr: "Levez un peu moins haut."
+E5.12:
+  moment: Shoulder shrug
+  anim: nod
+  en: "Keep your shoulder down."
+  fr: "Gardez l'épaule basse."
+E5.13:
+  moment: Trunk lean
+  anim: nod
+  en: "Keep your body upright."
+  fr: "Gardez le buste droit."
+E5.14:
+  moment: Elbow bent
+  anim: nod
+  en: "Keep your arm straight."
+  fr: "Gardez le bras tendu."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms straight."
+    fr: "Gardez les bras tendus."
+E5.15:
+  moment: Arm in front of the body
+  anim: nod
+  en: "Keep your arm out to the side, not in front."
+  fr: "Gardez le bras bien sur le côté, pas devant."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Keep your arms out to the sides, not in front."
+    fr: "Gardez les bras bien sur les côtés, pas devant."
+E5.16:
+  moment: Jerky movement
+  anim: nod
+  en: "Try a smoother, steadier movement."
+  fr: "Essayez un mouvement plus fluide et régulier."
+E5.17:
+  moment: Raised too fast
+  anim: nod
+  en: "Take more time to raise your arm."
+  fr: "Prenez plus de temps pour monter le bras."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Take more time to raise your arms."
+    fr: "Prenez plus de temps pour monter les bras."
+E5.18:
+  moment: Hold too short
+  anim: nod
+  en: "Hold the top position a little longer."
+  fr: "Gardez la position un peu plus longtemps."
+E5.19:
+  moment: Lowered too fast
+  anim: nod
+  en: "Lower your arm more slowly."
+  fr: "Redescendez plus doucement."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Lower your arms more slowly."
+    fr: "Redescendez plus doucement."
+E5.20:
+  moment: Any other case
+  anim: nod
+  en: "Let's take the next one gently."
+  fr: "Reprenons doucement le mouvement."
+E5.21:
+  moment: Both arms, at different heights (more than 15 deg apart)
+  anim: nod
+  en: "Keep both arms at the same height."
+  fr: "Gardez les deux bras à la même hauteur."
+
+# --- Everyday: milestones and status -----------------------------------------------------
+E6.01:
+  moment: Every 5 movements
+  anim: nod
+  en: "{n} movements done. Keep going at your own pace."
+  fr: "{n} mouvements effectués. Continuez à votre rythme."
+  one:
+    en: "1 movement done. Keep going at your own pace."
+    fr: "1 mouvement effectué. Continuez à votre rythme."
+E6.02:
+  moment: 3 spot-on movements in a row
+  anim: cheer
+  en: "Three spot on in a row!"
+  fr: "Trois parfaits d'affilée !"
+E6.03:
+  moment: Session goal reached (needs a session plan, not used yet)
+  anim: cheer
+  en: "That's today's goal. Well done!"
+  fr: "Objectif du jour atteint. Bravo !"
+E6.09:
+  moment: A set of the plan is done; the rest between sets starts
+  anim: calm
+  en: "Set {n} done. Have a rest."
+  fr: "Série {n} terminée. Reposez-vous."
+E6.10:
+  moment: The rest between sets is over
+  anim: point
+  en: "Set {n} whenever you like: press Resume."
+  fr: "Série {n} quand vous voulez : appuyez sur Reprendre."
+E6.11:
+  moment: The last set of the plan starts
+  anim: cheer
+  en: "Last set! You're nearly there."
+  fr: "Dernière série ! Vous y êtes presque."
+E6.12:
+  moment: "Badge: the first session with movements (Phase 10.3)"
+  anim: cheer
+  en: "Your first session is done. Well done for starting!"
+  fr: "Votre première séance est faite. Bravo d'avoir commencé !"
+E6.13:
+  moment: "Badge: sessions on three days in a row"
+  anim: cheer
+  en: "Three days in a row: your shoulder thanks you!"
+  fr: "Trois jours de suite : votre épaule vous remercie !"
+E6.14:
+  moment: "Badge: the week's goal reached"
+  anim: cheer
+  en: "This week's goal is reached. Wonderfully steady!"
+  fr: "L'objectif de la semaine est atteint. Quelle régularité !"
+E6.15:
+  moment: "Badge: a hundred movements since the start"
+  anim: cheer
+  en: "A hundred movements since you started. What a journey!"
+  fr: "Cent mouvements depuis le début. Beau chemin parcouru !"
+E6.04:
+  moment: Longer inactivity during a session
+  anim: idle
+  en: "Are you still there? Raise your arm when ready, or press Pause."
+  fr: "Êtes-vous toujours là ? Levez quand vous êtes prêt, ou mettez en pause."
+E6.16:
+  moment: Tracking or focus lost for several seconds during a session
+  anim: calm
+  en: "I lost sight of you. Come back into view when you're ready."
+  fr: "Je ne vous vois plus bien. Revenez face à la caméra pour continuer."
+  forward:
+    en: "I lost sight of you. Come back side-on to the camera to continue."
+    fr: "Je ne vous vois plus bien. Revenez de profil devant la caméra pour continuer."
+E6.17:
+  moment: Patient beats their previous best peak angle
+  anim: cheer
+  en: "New personal best! Up {n} degrees from last session."
+  fr: "Nouveau record ! Plus {n} degrés qu'à la dernière séance."
+  one:
+    en: "New personal best! Up 1 degree from last session."
+    fr: "Nouveau record ! Plus 1 degré qu'à la dernière séance."
+E6.05:
+  moment: Sound turned off
+  anim: idle
+  en: "I'll stay quiet. My bubble keeps showing the steps."
+  fr: "Je me tais. Ma bulle continue d'afficher les étapes."
+E6.06:
+  moment: Sound turned back on
+  anim: wave
+  en: "I'm back!"
+  fr: "Me revoilà !"
+E6.07:
+  moment: Voice not available (bubble only)
+  anim: idle
+  en: "My voice isn't working. Follow my bubble."
+  fr: "Ma voix ne fonctionne pas. Suivez ma bulle."
+E6.08:
+  moment: Camera stops
+  anim: calm
+  en: "The camera stopped. Check its cable; I'm trying again."
+  fr: "La caméra ne répond plus. Vérifiez son branchement ; je réessaie."
+
+# --- Everyday: end of session and closing ------------------------------------------------
+E7.01:
+  moment: Session ended with fewer than 5 movements
+  anim: calm
+  en: "A short session today, and that's okay. Rest well."
+  fr: "Séance courte aujourd'hui, et c'est très bien. Reposez-vous bien."
+E7.02:
+  moment: More spot-on movements than last time
+  anim: cheer
+  en: "More spot-on movements than last time!"
+  fr: "Plus de mouvements parfaits que la dernière fois !"
+E7.03:
+  moment: Close pressed
+  anim: wave
+  en: "Goodbye! Take care of that shoulder. See you next time."
+  fr: "Au revoir ! Prenez soin de cette épaule. À la prochaine !"
+E7.04:
+  moment: History, the best angles are going up
+  anim: cheer
+  en: "Your best angles are going up. Lovely progress!"
+  fr: "Vos meilleurs angles augmentent. Beau progrès !"
+E7.05:
+  moment: History, the best angles are steady
+  anim: nod
+  en: "Steady work these last days. Keep going at your own pace."
+  fr: "Un travail régulier ces derniers jours. Continuez à votre rythme."
+E7.06:
+  moment: History, the best angles are lower than usual
+  anim: calm
+  en: "Your angles are a little lower. If it hurts more than usual, tell your physio."
+  fr: "Vos angles sont un peu plus bas. Si vous avez plus mal que d'habitude, parlez-en à votre kiné."
+E7.07:
+  moment: History, not enough sessions yet for a trend
+  anim: idle
+  en: "Your history starts here. Each session adds a dot."
+  fr: "Votre historique commence ici. Chaque séance ajoute un point."
+
+# --- Everyday: physio settings and the patient's plan --------------------------------------
+E8.01:
+  moment: Back on the home screen after the physio saved a new plan
+  anim: nod
+  en: "Your plan has been updated."
+  fr: "Votre plan a été mis à jour."
+E8.02:
+  moment: The physio export is saved
+  anim: nod
+  en: "I've saved the report in the Mouvement folder of your Documents."
+  fr: "J'ai enregistré le bilan dans le dossier Mouvement de vos Documents."
+
+# --- Everyday: pain and safety ---------------------------------------------------------------
+E9.01:
+  moment: Before a session, the pain check
+  anim: idle
+  en: "Your shoulder pain right now, from 0 to 10?"
+  fr: "Votre douleur à l'épaule maintenant, de 0 à 10 ?"
+E9.03:
+  moment: Pain in the plan's gentle band before a session
+  anim: calm
+  en: "Let's go gently today: a lower target and fewer movements."
+  fr: "Allons-y en douceur aujourd'hui : une cible plus basse et moins de mouvements."
+E9.04:
+  moment: Pain in the plan's stop band, before a session or after It hurts
+  anim: calm
+  en: "That's a lot of pain. No exercise today: rest, and call your physio if it lasts."
+  fr: "C'est beaucoup. Pas d'exercice aujourd'hui : reposez-vous, et appelez votre kiné si ça dure."
+E9.05:
+  moment: After a session, the pain check again
+  anim: idle
+  en: "And now, your shoulder pain from 0 to 10?"
+  fr: "Et maintenant, votre douleur à l'épaule de 0 à 10 ?"
+E9.06:
+  moment: Pain went up by 2 points or more during the session
+  anim: calm
+  en: "Your pain went up during the session. Tell your physio about it."
+  fr: "Votre douleur a augmenté pendant la séance. Parlez-en à votre kiné."
+E9.07:
+  moment: It hurts pressed during the exercise
+  anim: calm
+  en: "Let's stop here. Breathe and let your arm rest."
+  fr: "On s'arrête là. Respirez et laissez reposer votre bras."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Let's stop here. Breathe and let your arms rest."
+    fr: "On s'arrête là. Respirez et laissez reposer vos bras."
+E9.08:
+  moment: After It hurts, the two choices
+  anim: idle
+  en: "Rest a minute and continue gently, or end the session?"
+  fr: "Une minute de repos puis on continue en douceur, ou on termine ?"
+E9.09:
+  moment: The plan's longest session time is reached
+  anim: nod
+  en: "That's enough for today. Well done for your effort."
+  fr: "C'est assez pour aujourd'hui. Bravo pour vos efforts."
+E9.10:
+  moment: Signs of fatigue (lower angles or repeated compensations)
+  anim: calm
+  en: "Your arm seems tired. Take a short break if you need one."
+  fr: "Votre bras semble fatigué. Faites une petite pause si besoin."
+  both:  # exercises with both arms (Phase 10.1)
+    en: "Your arms seem tired. Take a short break if you need one."
+    fr: "Vos bras semblent fatigués. Faites une petite pause si besoin."
+E9.11:
+  moment: It hurts pressed a second time in one session
+  anim: calm
+  en: "Let's end the session here. Rest well."
+  fr: "Terminons la séance ici. Reposez-vous bien."
+E9.12:
+  moment: Session start in seated mode (camera setup)
+  anim: point
+  en: "Sit facing the camera, placed at chest height, 1.5 to 2 metres away."
+  fr: "Asseyez-vous face à la caméra, posée à hauteur de poitrine, à 1,5 à 2 mètres."
+  forward:  # arm raised forward, camera beside the patient (Phase 10.1)
+    en: "Sit side-on to the camera, placed at chest height, 1.5 to 2 metres away."
+    fr: "Asseyez-vous de profil, la caméra à hauteur de poitrine, à 1,5 à 2 mètres."
+
+# --- Guided 3D Program: exercise preview & transitions -------------------------------------
+P1.01:
+  moment: Preview Exercise 1 (abduction facing camera)
+  anim: demo
+  en: "Here is your first exercise: raise your arm sideways into the slice. Choose reps, then start."
+  fr: "Voici le premier exercice : levez le bras sur le côté dans la zone verte. Choisissez vos répétitions."
+P1.02:
+  moment: Preview Both Arms exercise
+  anim: demo
+  en: "Next exercise: raise both arms sideways together into the green slices, hold, then lower down."
+  fr: "Prochain exercice : levez les deux bras ensemble dans les zones vertes, tenez, puis redescendez."
+P1.03:
+  moment: Preview Exercise 2 (flexion side-on)
+  anim: demo
+  en: "Next exercise: point your {right / left} shoulder at the camera, then raise forward."
+  fr: "Prochain exercice : pointez l'épaule {droite / gauche} vers la caméra, puis levez devant."
+P1.04:
+  moment: Exercise completed, prompting for next exercise
+  anim: cheer
+  en: "Exercise {n} done! Watch the next movement and press Ready when you want to continue."
+  fr: "Exercice {n} terminé ! Regardez le prochain mouvement et appuyez quand vous êtes prêt."
+
+# --- Clinical studio: progressive range of motion (lift to your own comfortable max) ---------
+# No target zone here: the patient goes as high as is comfortable, holds, and the peak is kept.
+R1.01:
+  moment: Studio preview, exercise 1 (arm sideways, facing the camera)
+  anim: demo
+  en: "Exercise one: lift your arm out to the side, only as high as feels comfortable."
+  fr: "Exercice un : levez le bras sur le côté, seulement jusqu'où c'est confortable."
+R1.02:
+  moment: Studio preview, exercise 2 (arm forward, camera beside the patient)
+  anim: demo
+  en: "Exercise two: turn your {right / left} shoulder to the camera, then lift your arm forward."
+  fr: "Exercice deux : tournez l'épaule {droite / gauche} vers la caméra, puis levez le bras devant."
+R1.03:
+  moment: Studio check-in greeting (morning, afternoon, evening)
+  anim: wave
+  en: "{Good morning / Good afternoon / Good evening}, {name}! How is your shoulder today?"
+  fr: "{Bonjour / Bonjour / Bonsoir}, {name} ! Comment va votre épaule aujourd'hui ?"
+R2.01:
+  moment: Studio calibration done
+  anim: cheer
+  en: "All set! Lift whenever you're ready, pause at your top, then come back down."
+  fr: "C'est prêt ! Levez quand vous voulez, marquez une pause en haut, puis redescendez."
+R2.02:
+  moment: Studio, the arm starts going up
+  anim: mirror
+  en: "Up slowly, and pause at your top."
+  fr: "Montez doucement, et marquez une pause en haut."
+R2.03:
+  moment: Studio, holding at the top
+  anim: mirror
+  en: "Hold it there, nice and still."
+  fr: "Restez là, bien immobile."
+R2.04:
+  moment: Studio, peak recorded
+  anim: nod
+  en: "Got it! Now lower your arm slowly."
+  fr: "C'est noté ! Redescendez le bras doucement."
+R2.05:
+  moment: Studio, ready at rest
+  anim: idle
+  en: "Whenever you're ready, gently raise your arm."
+  fr: "Quand vous voulez, levez doucement le bras."
+R3.01:
+  moment: Studio, first movement counted, one left
+  anim: cheer
+  en: "That's one! Just one more."
+  fr: "Et d'une ! Encore une seule."
+R3.02:
+  moment: Studio, first movement counted, one left (variant)
+  anim: cheer
+  en: "Lovely. One more and this exercise is done."
+  fr: "Très bien. Encore une et cet exercice est terminé."
+R3.03:
+  moment: Studio, both movements of an exercise counted
+  anim: cheer
+  en: "Both done, great work! Take a breath before the next one."
+  fr: "Les deux sont faites, bravo ! Respirez un peu avant la suite."
+R3.04:
+  moment: Studio, the whole session is finished (summary)
+  anim: cheer
+  en: "That's the whole session. Thank you, {name}!"
+  fr: "La séance est terminée. Merci, {name} !"
+R3.05:
+  moment: Studio, rest day chosen because of high pain
+  anim: calm
+  en: "Good call. Rest your shoulder today, and come back when it feels calmer."
+  fr: "Bonne décision. Reposez votre épaule aujourd'hui et revenez quand elle sera plus calme."
+R4.01:
+  moment: Studio, calibration has not finished after a while
+  anim: calm
+  en: "Take your time. Sit a little further back so I see your shoulders and elbow."
+  fr: "Prenez votre temps. Reculez un peu pour que je voie vos épaules et votre coude."
+  forward:
+    en: "Take your time. Turn side-on so I can see your shoulder and elbow."
+    fr: "Prenez votre temps. Mettez-vous de profil, épaule et coude bien visibles."
+R4.02:
+  moment: Studio, resting quietly for a while between movements
+  anim: idle
+  en: "No rush. Lift again whenever you feel ready."
+  fr: "Rien ne presse. Levez à nouveau dès que vous le souhaitez."
+R5.01:
+  moment: Studio, a movement went up and straight down without a pause at the top (not counted)
+  anim: calm
+  en: "Almost! Pause a moment at the top, then lower slowly."
+  fr: "Presque ! Marquez une petite pause en haut, puis redescendez doucement."
+R5.02:
+  moment: Studio, several movements in a row without the pause at the top (not counted)
+  anim: demo
+  en: "Lift, stay still for one second at the top, then lower gently."
+  fr: "Levez, restez immobile une seconde en haut, puis redescendez doucement."
+R0.01:
+  moment: Sign-in page, someone opens the app (once a visit)
+  anim: wave
+  en: "Hi, I'm Willy! I'll guide you through today's session. Type your code, or tap First time here."
+  fr: "Bonjour, je suis Willy ! Je vous accompagne pendant la séance. Entrez votre code, ou touchez Première fois."
+R0.02:
+  moment: Sign-in page, the visitor opens the first-time form
+  anim: nod
+  en: "Nice to meet you! Just a few questions so I can set things up for you."
+  fr: "Ravi de vous rencontrer ! Quelques questions pour que je prépare tout pour vous."
+R0.03:
+  moment: The new profile is created and its personal code is shown
+  anim: cheer
+  en: "Welcome aboard! This is your personal code. Write it down so you can come back."
+  fr: "Bienvenue ! Voici votre code personnel. Notez-le pour revenir la prochaine fois."
+R0.04:
+  moment: Both exercises are done, the last pain question is shown
+  anim: nod
+  en: "Both exercises done, well done! How does your shoulder feel now?"
+  fr: "Les deux exercices sont faits, bravo ! Comment va votre épaule maintenant ?"
+R5.03:
+  moment: Studio, a movement too small to count (under 15 degrees above the resting arm)
+  anim: calm
+  en: "I barely saw that one. Lift a little more, whenever you're ready."
+  fr: "Je l'ai à peine vu. Levez un peu plus, quand vous voulez."

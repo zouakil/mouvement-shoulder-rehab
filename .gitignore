@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------- Python environment
+# (the project's virtual environment is .env/)
+.env/
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# ---------------------------------------------------------------- Python caches & builds
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# ---------------------------------------------------------------- Test, lint & coverage artefacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.tox/
+.nox/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# ---------------------------------------------------------------- Generated output & local assets
+output/
+# Earlier generated previews and pytest artifacts moved here locally.
+3d/
+# Locally downloaded character assets and original archives (licenses kept separately).
+alo/
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+
+# ---------------------------------------------------------------- Models (downloaded via models/download_models.py)
+models/**/*.task
+models/**/*.part
+models/**/*.onnx
+models/**/*.onnx.json
+models/**/*.onnx.data
+models/**/*.tflite
+
+# ---------------------------------------------------------------- Patient data (strictly private, never committed)
+data/recorded_clips/*
+!data/recorded_clips/.gitkeep
+data/annotations/*
+!data/annotations/.gitkeep
+data/patients/
+Screenshots/
+data/sessions/
+data/reports/
+data/exports/
+
+# ---------------------------------------------------------------- Machine-local credentials & settings
+.streamlit/secrets.toml
+.aws/
+*.key
+*.pem
+
+# ---------------------------------------------------------------- IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------- Private working notes (never published)
+foragent/
+docs/sprint-status.md
