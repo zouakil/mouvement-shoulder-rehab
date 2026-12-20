@@ -7,8 +7,10 @@ its licence, whether it ships with the app, and whether it may be shared. Checke
 the **blockers** below need a team decision before Mouvement is shared outside a
 non-commercial student demo.
 
-**Mouvement's own code has no licence yet** (no LICENSE file): by default nobody else may
-reuse it. Choosing one is a team decision (see B1).
+**Mouvement's own code is under the MIT licence** (see `LICENSE`, since 20 December 2026).
+That covers this repository's code only; every package, model and voice below keeps its own
+licence. Piper (B1) and the voices (B2, B3) are not in the repository: pip and
+`models/download_models.py` fetch them on each PC.
 
 No installer is built (Phase 8.2 was not chosen): everything below is installed by
 `pip install -r requirements.txt` or downloaded by `python models/download_models.py` on

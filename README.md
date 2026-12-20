@@ -230,7 +230,9 @@ be shared, is listed in [docs/licences.md](docs/licences.md). In short:
 The default silhouette body has no known licence; licence-free CC0 bodies are included as an
 alternative.
 
-Mouvement's own code is not yet published under an open-source licence.
+Mouvement's own code is under the [MIT licence](LICENSE). The third-party packages, models and
+voices keep their own licences above: Piper and the voices are installed or downloaded separately,
+not shipped in this repository.
 
 ### References
 
