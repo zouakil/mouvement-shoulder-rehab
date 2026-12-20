@@ -46,6 +46,42 @@ PATIENT_FORBIDDEN = re.compile(
     r"tendin|tendon|fracture|lu?xation|disloc|arthros|arthrit|capsul|bursit|dose|dosage|mg\b",
     re.IGNORECASE)
 
+DIP_DEG = 5.   # best height this much below the last visit: told to the patient, gently
+
+# How-to tips from what the app saw in this patient's movements: how to do the movement, never
+# medical advice. The most frequent issue of the visit (on 2+ movements) gives one tip.
+TECHNIQUE_TIPS = {
+    "en": {"maintien trop court": "At the top, count to two before lowering: that pause is what makes a movement count.",
+           "montee trop rapide": "Lift more slowly, as if the arm were floating up.",
+           "descente trop rapide": "Lower the arm slowly, as if you were braking it.",
+           "haussement d'epaule excessif": "Keep your shoulder low, away from your ear, while the arm goes up.",
+           "inclinaison du tronc": "Keep your back straight and still: only the arm moves.",
+           "coude plie": "Keep your elbow straight, the arm long, all the way up.",
+           "bras projete vers l'avant (hors plan)": "Keep the arm in line with your body, not drifting forward.",
+           "mouvement saccade (manque de fluidite)": "Aim for one smooth, steady movement rather than in steps."},
+    "fr": {"maintien trop court": "En haut, comptez jusqu'à deux avant de redescendre : c'est cette pause qui fait compter le mouvement.",
+           "montee trop rapide": "Montez plus lentement, comme si le bras flottait.",
+           "descente trop rapide": "Redescendez lentement, comme si vous freiniez le bras.",
+           "haussement d'epaule excessif": "Gardez l'épaule basse, loin de l'oreille, pendant que le bras monte.",
+           "inclinaison du tronc": "Gardez le dos droit et immobile : seul le bras bouge.",
+           "coude plie": "Gardez le coude tendu, le bras bien long, jusqu'en haut.",
+           "bras projete vers l'avant (hors plan)": "Gardez le bras dans l'alignement du corps, sans partir vers l'avant.",
+           "mouvement saccade (manque de fluidite)": "Cherchez un seul mouvement régulier, plutôt que par à-coups."},
+}
+
+
+def technique_tip(facts: dict, language: str = "fr") -> str | None:
+    """One how-to tip from the visit's most frequent movement issue (on 2+ movements), or None."""
+    counts = {}
+    for ex in facts["exercises"]:
+        for move in ex["movements"]:
+            for issue in set(move["issues"]):
+                counts[issue] = counts.get(issue, 0) + 1
+    tips = TECHNIQUE_TIPS["fr" if language == "fr" else "en"]
+    known = [(n, issue) for issue, n in counts.items() if issue in tips and n >= COMPENSATION_REPEAT]
+    return tips[max(known)[1]] if known else None
+
+
 ISSUE_WORDS = {
     "en": {"amplitude insuffisante": "range below target", "elevation excessive": "raised too high",
            "haussement d'epaule excessif": "shoulder shrug", "inclinaison du tronc": "trunk lean",
@@ -164,7 +200,7 @@ def builtin_reports(facts: dict, language: str = "fr") -> dict:
     lang = "fr" if fr else "en"
     before, after = facts["pain_before"], facts["pain_after"]
     pain_up = before is not None and after is not None and after - before >= PAIN_RISE_FLAG
-    patient, progress = [], []
+    patient, progress, ups, dips = [], [], [], []
     for ex in facts["exercises"]:
         best, last = ex["best_peak_deg"], _last_best(facts, ex["exercise"])
         name = EXERCISE_WORDS[lang].get(ex["exercise"], ex["exercise"]).split(" (")[0]
@@ -175,19 +211,35 @@ def builtin_reports(facts: dict, language: str = "fr") -> dict:
         else:
             progress.append(f"{name} : {best:.0f}° (visite précédente {last:.0f}°, {best - last:+.0f}°)." if fr
                             else f"{name}: {best:.0f}° (previous visit {last:.0f}°, {best - last:+.0f}°).")
-            if best - last >= 3 and not pain_up:
-                patient.append(f"Votre bras est monté {best - last:.0f}° plus haut qu'à la dernière séance en {name.lower()}. Bravo !"
-                               if fr else f"Your arm went {best - last:.0f}° higher than last time in {name.lower()}. Well done!")
+            if best - last >= 3:
+                ups.append((best - last, name.lower()))
+            elif last - best >= DIP_DEG:
+                dips.append((last - best, name.lower()))
     if pain_up:
         patient.append("Votre épaule est plus douloureuse qu'au début : reposez-la aujourd'hui."
                        if fr else "Your shoulder is more sore than at the start: give it a rest today.")
         patient.append("Si la douleur ne passe pas, parlez-en à votre kinésithérapeute."
                        if fr else "If the pain doesn't settle, tell your physiotherapist.")
-    elif not patient:
-        patient.append("Belle séance, tout en douceur. La régularité, c'est ce qui compte."
-                       if fr else "Nice, gentle session. Doing it regularly is what counts.")
-    if not pain_up and len(patient) < 3:
-        patient.append("À la prochaine séance, au même rythme tranquille." if fr else "See you next session, at the same easy pace.")
+    else:
+        if ups:
+            gain, name = max(ups)
+            patient.append(f"Votre bras est monté {gain:.0f}° plus haut qu'à la dernière séance en {name}. Bravo !"
+                           if fr else f"Your arm went {gain:.0f}° higher than last time in {name}. Well done!")
+        if dips:
+            # Honest, without alarm: a lower day happens, and the physio sees it in their report.
+            drop, name = max(dips)
+            patient.append(f"En {name}, le bras est monté un peu moins haut que la dernière fois ({drop:.0f}° de moins). "
+                           "Ça arrive ; votre kinésithérapeute le verra dans son compte rendu."
+                           if fr else f"In {name}, your arm went a little less high than last time ({drop:.0f}° lower). "
+                           "That happens; your physiotherapist will see it in their report.")
+        tip = technique_tip(facts, language)
+        if tip:
+            patient.append(tip)
+        if not patient:
+            patient.append("Belle séance, tout en douceur. La régularité, c'est ce qui compte."
+                           if fr else "Nice, gentle session. Doing it regularly is what counts.")
+        if len(patient) < 2:
+            patient.append("À la prochaine séance, au même rythme tranquille." if fr else "See you next session, at the same easy pace.")
     reps = sum(len(ex["movements"]) for ex in facts["exercises"])
     summary = (f"{reps} mouvements enregistrés, douleur {before if before is not None else '-'}/10 → "
                f"{after if after is not None else '-'}/10." if fr else
@@ -224,11 +276,16 @@ def _prompt(facts: dict, flags: list[str], language: str) -> str:
 The app measured the movements below with a webcam. Write in {lang}. Use only these facts; never invent numbers.
 Heights are progressive: any pain-free height is a good movement, beating the old best is a bonus.
 
-1. "patient": 1 to 3 short, warm sentences for the patient (at most 20 words each).
-   Only encouragement about what they did, or progress versus earlier visits.
-   If pain went up, tell them to rest the shoulder today and to tell their physiotherapist if it does not settle.
-   Never give medical advice: no diagnosis, no medicine, no injury names, no new exercise, no numbers of
-   repetitions to do. Do not mention red flags or technical terms.
+1. "patient": 1 to 3 short, warm sentences for the patient (at most 25 words each), personal to this
+   session, not generic.
+   - Be honest about the trend versus earlier visits: praise a higher arm; if the arm went lower than last
+     time, say so gently and without alarm (it happens, the physiotherapist will see it).
+   - Add at most one how-to tip on HOW they did the movement, taken from the issues seen in their movements
+     (e.g. pause at the top, lift or lower more slowly, keep the shoulder low, back straight, elbow straight).
+   - If pain went up, tell them to rest the shoulder today and to tell their physiotherapist if it does not
+     settle; then no tip.
+   Never give medical advice: no diagnosis, no cause for a lower result, no medicine, no injury names, no new
+   exercise, no numbers of repetitions to do. Do not mention red flags or technical terms.
 
 2. "physio": for the physiotherapist, concise and clinical.
    "summary": 1-2 sentences on the session. "progress": the trend versus earlier visits (degrees, days ago).

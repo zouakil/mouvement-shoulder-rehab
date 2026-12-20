@@ -217,3 +217,23 @@ def test_an_api_error_or_a_missing_sdk_falls_back_to_the_builtin_text():
     assert ai_report.make_reports(FACTS, "en", client=client, env={"MOUVEMENT_AI": "claude"})["source"] == "builtin"
     env = {"MOUVEMENT_AI": "openai", "MOUVEMENT_AI_MODEL": "m"}   # openai SDK not installed here
     assert ai_report.make_reports(FACTS, "en", env=env)["source"] == "builtin"
+
+
+def test_the_patient_hears_about_a_lower_day_gently_and_gets_a_tip_of_their_own():
+    today = [_rec("abduction", "2026-12-20T11:00:00", 72., issues=("maintien trop court",))]
+    report = ai_report.builtin_reports(ai_report.session_facts(today, EARLIER, now=NOW), "en")
+    text = " ".join(report["patient"])
+    assert "less high than last time (8° lower)" in text and "physiotherapist will see it" in text
+    assert "count to two" in text                       # their own issue: the hold was too short
+    assert not ai_report.PATIENT_FORBIDDEN.search(text)
+    fr = " ".join(ai_report.builtin_reports(ai_report.session_facts(today, EARLIER, now=NOW), "fr")["patient"])
+    assert "moins haut" in fr and "comptez jusqu'à deux" in fr
+
+
+def test_no_tip_from_a_single_movement_and_none_when_pain_went_up():
+    one = [_rec("abduction", "2026-12-20T11:00:00", 85.)]
+    one[0]["reps"][0]["issues"] = ["coude plie"]           # only once: not a pattern
+    assert ai_report.technique_tip(ai_report.session_facts(one, EARLIER, now=NOW), "en") is None
+    sore = [_rec("abduction", "2026-12-20T11:00:00", 85., pain=(2, 5), issues=("coude plie",))]
+    text = " ".join(ai_report.builtin_reports(ai_report.session_facts(sore, EARLIER, now=NOW), "en")["patient"])
+    assert "rest" in text and "elbow" not in text
