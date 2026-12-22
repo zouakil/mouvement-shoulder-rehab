@@ -70,7 +70,7 @@ def decimal(value, digits=1):
 
 class Window:
     """The OpenCV window (the tests use a scripted one)."""
-    name = "Mouvement - mesures de validation"
+    name = "RehabLens - mesures de validation"
 
     def __init__(self):
         self.opened = False

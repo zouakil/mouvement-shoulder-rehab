@@ -1,6 +1,6 @@
 # Analyse des risques (style ISO 14971)
 
-> **Mouvement est un prototype étudiant, pas un dispositif médical certifié.** Ce document
+> **RehabLens est un prototype étudiant, pas un dispositif médical certifié.** Ce document
 > organise la réflexion sur les risques et relie chaque mesure à un test ou à une partie de la
 > documentation. Avant toute utilisation avec des patients, vérifier avec l'encadrant quelles
 > autorisations s'appliquent (comité d'éthique, règles sur les dispositifs médicaux) et faire

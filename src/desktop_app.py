@@ -53,7 +53,7 @@ from src.window_viewport import canvas_viewport, enable_high_dpi, native_window_
 
 __all__ = ["App", "Window", "show_startup_error", "window_size"]
 
-WINDOW_NAME = "Mouvement - Coach epaule"
+WINDOW_NAME = "RehabLens - Coach epaule"
 ESCAPE, ENTER, SPACE, NO_KEY = 27, 13, 32, 255
 PRIMARY_BY_MODE = {"ready": "start", "running": "pause", "paused": "resume", "finished": "restart"}
 SHORTCUTS = {ord('l'): "arm_left", ord('r'): "arm_right", ord('a'): "audio", ord('s'): "finish",
@@ -70,7 +70,7 @@ def show_startup_error(error):
         from tkinter import messagebox
         root = tk.Tk()
         root.withdraw()
-        messagebox.showerror("Mouvement — besoin d’aide", f"Le suivi n’a pas pu démarrer.\nVérifiez la caméra ou demandez de l’aide pour l’installation.\n\n{error}", parent=root)
+        messagebox.showerror("RehabLens — besoin d’aide", f"Le suivi n’a pas pu démarrer.\nVérifiez la caméra ou demandez de l’aide pour l’installation.\n\n{error}", parent=root)
         root.destroy()
 
 
@@ -1293,7 +1293,7 @@ class App:
                 if (record.get("exercise") or "abduction") == self.exercise.id]
 
     def export_history(self, period):
-        """PDF, CSV and session files for the physio, in Documents\\Mouvement; Willy confirms."""
+        """PDF, CSV and session files for the physio, in Documents\\RehabLens; Willy confirms."""
         screen = self.screens["history"]
         try:
             folder = history_export.export_history(self.exercise_sessions(), period, self.director.language,

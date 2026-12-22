@@ -417,7 +417,7 @@ SYSTEM = "You write short, factual reports for a shoulder-rehabilitation app. An
 def ask_api(facts: dict, flags: list[str], language: str, backend: str, *, client=None,
             model: str | None = None, timeout: float = AI_TIMEOUT_SEC) -> dict | None:
     """The answer of an AI API (Claude, OpenAI or Gemini), or None. Each SDK is optional and reads
-    its own key from the environment; nothing is installed or stored by Mouvement."""
+    its own key from the environment; nothing is installed or stored by RehabLens."""
     model = model or os.environ.get("MOUVEMENT_AI_MODEL") or (CLAUDE_MODEL if backend == "claude" else None)
     if model is None:
         return None   # OpenAI and Gemini: the model must be chosen (MOUVEMENT_AI_MODEL)

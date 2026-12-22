@@ -114,7 +114,7 @@ def _drawn_text(monkeypatch, **kwargs):
 def test_english_screen_has_no_french_left(monkeypatch, state):
     from src.i18n import EN
     drawn = _drawn_text(monkeypatch, **state)
-    allowed = {"mouvement", "Français", "Silhouette"}
+    allowed = {"rehablens", "Français", "Silhouette"}
     for text in drawn:
         if text in allowed or text.strip().isdigit():
             continue

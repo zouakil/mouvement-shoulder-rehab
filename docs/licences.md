@@ -1,13 +1,13 @@
 # Licences
 
-Every library, model, voice, font, image and 3D asset Mouvement uses, where it comes from,
+Every library, model, voice, font, image and 3D asset RehabLens uses, where it comes from,
 its licence, whether it ships with the app, and whether it may be shared. Checked on
 27 November 2026 from each source: PyPI metadata of the pinned versions
 (`python tools/licence_inventory.py --pypi`), model cards, project pages. Not legal advice:
-the **blockers** below need a team decision before Mouvement is shared outside a
+the **blockers** below need a team decision before RehabLens is shared outside a
 non-commercial student demo.
 
-**Mouvement's own code is under the MIT licence** (see `LICENSE`, since 20 December 2026).
+**RehabLens's own code is under the MIT licence** (see `LICENSE`, since 20 December 2026).
 That covers this repository's code only; every package, model and voice below keeps its own
 licence. Piper (B1) and the voices (B2, B3) are not in the repository: pip and
 `models/download_models.py` fetch them on each PC.
@@ -20,17 +20,17 @@ each PC. "Ships" in the tables means "is in the Git repository".
 
 | # | What | Why it blocks sharing | Options |
 |---|---|---|---|
-| B1 | **piper-tts** 1.8.0 (Willy's neural voice engine) | GPL-3.0-or-later ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)); it embeds espeak-ng (GPL-3.0). A program distributed together with it must be under a GPL-3.0-compatible licence. | (a) Keep it for the non-commercial student demo, with attribution. (b) Publish Mouvement's own code under GPL-3.0, so bundling Piper is fine (team decision). (c) Use Windows' built-in voices only (`audio.backend: system`), already the fallback. (d) Pin the archived MIT-licensed `rhasspy/piper` (no updates since October 2025). |
-| B2 | **fr_FR-tom-medium** (Willy's French voice) | Its source model ([tjiho/French-tts-model-piper](https://github.com/tjiho/French-tts-model-piper)) is AGPL-3.0 with the author's own conditions: loading the weights unchanged is allowed; sharing the weights keeps the AGPL notices; fine-tuning or converting them makes a derivative; the voice must not be presented as a real or identified person, and the author must not be named in a service that uses it. Mouvement only loads the weights and pitch-shifts the audio it plays (Willy is a robot, not a person). | (a) Keep it for the demo, never naming the voice's author in the app, and not sharing the weights ourselves (each PC downloads them). (b) Replace it with a French Piper voice whose model card allows sharing, e.g. `fr_FR-siwis-medium` (dataset CC-BY 4.0 per its model card; already supported as a fallback). (c) Ask the author for a specific licence (the project says to open an issue). |
+| B1 | **piper-tts** 1.8.0 (Willy's neural voice engine) | GPL-3.0-or-later ([OHF-Voice/piper1-gpl](https://github.com/OHF-Voice/piper1-gpl)); it embeds espeak-ng (GPL-3.0). A program distributed together with it must be under a GPL-3.0-compatible licence. | (a) Keep it for the non-commercial student demo, with attribution. (b) Publish RehabLens's own code under GPL-3.0, so bundling Piper is fine (team decision). (c) Use Windows' built-in voices only (`audio.backend: system`), already the fallback. (d) Pin the archived MIT-licensed `rhasspy/piper` (no updates since October 2025). |
+| B2 | **fr_FR-tom-medium** (Willy's French voice) | Its source model ([tjiho/French-tts-model-piper](https://github.com/tjiho/French-tts-model-piper)) is AGPL-3.0 with the author's own conditions: loading the weights unchanged is allowed; sharing the weights keeps the AGPL notices; fine-tuning or converting them makes a derivative; the voice must not be presented as a real or identified person, and the author must not be named in a service that uses it. RehabLens only loads the weights and pitch-shifts the audio it plays (Willy is a robot, not a person). | (a) Keep it for the demo, never naming the voice's author in the app, and not sharing the weights ourselves (each PC downloads them). (b) Replace it with a French Piper voice whose model card allows sharing, e.g. `fr_FR-siwis-medium` (dataset CC-BY 4.0 per its model card; already supported as a fallback). (c) Ask the author for a specific licence (the project says to open an issue). |
 | B3 | **en_US-ryan-medium** (Willy's English voice) | Its model card: dataset RyanSpeech, **CC BY-NC-SA 4.0**, so non-commercial use only, and share-alike. | (a) Keep it for the non-commercial demo, with attribution. (b) Replace it with an English Piper voice whose dataset allows sharing, e.g. `en_US-ljspeech-medium` (model card: LJ Speech dataset, public domain); check its card first. (c) Windows' English voices (David, Zira), already the fallback. |
 | B4 | ~~Doctor and male/female avatar GLBs~~ | **Closed on 13 Dec 2026**: the team removed the 3D coach and the patient's 3D figure from the app, so these models (never in the repository) are no longer used. | Nothing left to decide. |
 | B5 | **Silhouette frames** (`assets/silhouette/arm_*.png` and, seen side-on since 13 Dec 2026, `assets/silhouette/side/`, the default "classic" body, in the repository) | Rendered from `body-1/Male-low.OBJ`, which has no licence: the frames are derived from it. | (a) Keep them for the demo. (b) **Done in Phase 11 (28 Nov 2026), waiting for the team's approval:** two CC0 MakeHuman bodies, a woman and a man (`assets/silhouette/makehuman-female/`, `makehuman-male/`), rendered with the same pipeline and offered in the physio settings ("Corps de la silhouette"). Once one is approved: make it the default (`DEFAULT_BODY` in `src/silhouette.py`), delete the classic frames (front and `side/`), and B5 is closed. (c) Ask the author of the OBJ. |
-| B6 | **Segoe UI** (screen font on Windows) | Microsoft's font, not redistributable. Mouvement only loads it from `C:/Windows/Fonts` at run time. | Never copy it into the repository or an installer. Elsewhere the app uses DejaVu Sans from the system. |
+| B6 | **Segoe UI** (screen font on Windows) | Microsoft's font, not redistributable. RehabLens only loads it from `C:/Windows/Fonts` at run time. | Never copy it into the repository or an installer. Elsewhere the app uses DejaVu Sans from the system. |
 
 ## Python packages
 
 The 66 packages of the tested Windows / Python 3.13 environment (`constraints-windows-py313.txt`);
-the ones Mouvement asks for directly are in **bold**, the others come with them. None is
+the ones RehabLens asks for directly are in **bold**, the others come with them. None is
 in the repository: pip installs them. Regenerate this table with
 `python tools/licence_inventory.py --pypi` after changing a version.
 

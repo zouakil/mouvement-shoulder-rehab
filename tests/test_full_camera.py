@@ -141,7 +141,7 @@ def test_the_camera_fills_the_window_with_willy_the_guidance_and_the_count(monke
     assert "3/10" in drawn and "SÉRIE 1/2" in drawn                       # the count, with the set
     assert "Levez le bras" in drawn                                         # the guidance
     assert {"Faire une pause", "Terminer", "J'ai mal", "Écran normal"} <= set(drawn)
-    assert "mouvement" not in drawn and "Aide" not in drawn                 # no top or bottom bar
+    assert "rehablens" not in drawn and "Aide" not in drawn                 # no top or bottom bar
 
 
 def test_willys_everyday_line_shows_beside_him_above_the_guidance(monkeypatch):

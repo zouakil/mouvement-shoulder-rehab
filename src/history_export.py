@@ -1,6 +1,6 @@
 """Export for the physio: a PDF report, a CSV (one row per movement) and the raw session files.
 
-Everything goes to a new folder in Documents\\Mouvement (MOUVEMENT_EXPORT_DIR overrides it):
+Everything goes to a new folder in Documents\\RehabLens (MOUVEMENT_EXPORT_DIR overrides it):
     bilan_2026-11-25_1712/bilan.pdf, mouvements.csv, seances/*.json
 Nothing is sent anywhere; the patient or physio copies the folder.
 """
@@ -28,7 +28,7 @@ from src.results_screen import daily  # noqa: E402
 PERIOD_DAYS = {"7": 7, "30": 30, "all": None}
 
 WORDS = {
-    "title": ("Bilan Mouvement", "Mouvement report"),
+    "title": ("Bilan RehabLens", "RehabLens report"),
     "subtitle": ("Rééducation de l'épaule, exercices à la maison", "Shoulder rehabilitation, home exercises"),
     "patient": ("Patient", "Patient"),
     "arm": ("Bras", "Arm"),
@@ -98,7 +98,7 @@ def number(value, language):
 
 def export_root():
     override = os.environ.get("MOUVEMENT_EXPORT_DIR")
-    return Path(override) if override else Path.home() / "Documents" / "Mouvement"
+    return Path(override) if override else Path.home() / "Documents" / "RehabLens"
 
 
 def select(records, period, today=None):

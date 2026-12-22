@@ -1,4 +1,4 @@
-"""Licences of the Python packages Mouvement uses (Phase 8.1), for docs/licences.md.
+"""Licences of the Python packages RehabLens uses (Phase 8.1), for docs/licences.md.
 
     python tools/licence_inventory.py            # installed packages (offline, like `pip show`)
     python tools/licence_inventory.py --pypi     # the versions pinned in constraints-windows-py313.txt,

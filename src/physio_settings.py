@@ -274,7 +274,7 @@ def _finish(canvas):
 def render_pin(pad, output_size=None, language="fr", now=0.):
     """The PIN pad as a BGR image, and its hit boxes [(action, bounds)]."""
     canvas, p = _canvas(output_size, language)
-    p.text((48, 30), "mouvement", 34)
+    p.text((48, 30), "rehablens", 34)
     p.text((50, 78), "Réglages kiné", 16, MUTED)
     p.text((440, 140), pad.title(), 30, TEXT, True)
     for i in range(PIN_LENGTH):

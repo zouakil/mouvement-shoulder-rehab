@@ -23,7 +23,7 @@ def render_notice(title, body="", output_size=None, language="fr", guide=None, b
         width, height = CANVAS_SIZE
     canvas = _background(width, height)
     p = _Painter(canvas, canvas_viewport(CANVAS_SIZE, width, height), language)
-    p.text((48, 30), "mouvement", 34)
+    p.text((48, 30), "rehablens", 34)
     if guide is not None:
         x1, y1, x2, y2 = p.box((90, 160, 520, 760))
         sprite = guide.render(x2 - x1, y2 - y1)

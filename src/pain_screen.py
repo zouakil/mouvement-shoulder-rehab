@@ -42,7 +42,7 @@ def render_pain(check, question, output_size=None, language="fr", guide=None, no
         width, height = CANVAS_SIZE
     canvas = _background(width, height)
     p = _Painter(canvas, canvas_viewport(CANVAS_SIZE, width, height), language)
-    p.text((48, 30), "mouvement", 34)
+    p.text((48, 30), "rehablens", 34)
     p.rect((380, 110, 1232, 250), fill=(255, 255, 255), outline=(190, 200, 198), radius=24)
     p.wrap((410, 136), question, 790, 30, TEXT, True, max_lines=2)
     hit_boxes = []

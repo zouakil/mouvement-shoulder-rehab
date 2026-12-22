@@ -1,4 +1,4 @@
-# Validation protocol: Mouvement's angle and repetition count
+# Validation protocol: RehabLens's angle and repetition count
 
 [English](#english) · [Français](#français)
 
@@ -8,7 +8,7 @@
 
 ### 1. Aim
 
-Measure how well Mouvement agrees with a reference instrument, on healthy volunteers first:
+Measure how well RehabLens agrees with a reference instrument, on healthy volunteers first:
 
 1. **Angle.** The shoulder abduction angle the app measures, against a universal goniometer
    (or a smartphone inclinometer, see 2.1).
@@ -21,7 +21,7 @@ after the supervisor's ethics decision (section 7).
 
 #### 2.1 Equipment
 
-- The PC with Mouvement installed and the pose model downloaded (`python models/download_models.py`).
+- The PC with RehabLens installed and the pose model downloaded (`python models/download_models.py`).
 - The webcam used by the app, on a stable stand (no laptop lid that wobbles).
 - A **universal goniometer** with 1° graduations. A smartphone inclinometer app is acceptable
   instead, strapped to the outer upper arm, but it measures the arm against gravity, not
@@ -226,7 +226,7 @@ This section lists questions to settle with the supervisor; it is not legal advi
 
 ### 1. Objectif
 
-Mesurer l'accord de Mouvement avec un instrument de référence, d'abord sur des volontaires sains :
+Mesurer l'accord de RehabLens avec un instrument de référence, d'abord sur des volontaires sains :
 
 1. **Angle.** L'angle d'abduction de l'épaule mesuré par l'application, comparé à un goniomètre
    universel (ou à un inclinomètre de smartphone, voir 2.1).
@@ -239,7 +239,7 @@ ensuite, et seulement après la décision de l'encadrant sur l'éthique (section
 
 #### 2.1 Matériel
 
-- Le PC avec Mouvement et le modèle de pose téléchargé (`python models/download_models.py`).
+- Le PC avec RehabLens et le modèle de pose téléchargé (`python models/download_models.py`).
 - La webcam utilisée par l'application, sur un support stable.
 - Un **goniomètre universel** gradué au degré. Un inclinomètre de smartphone fixé sur la face
   externe du bras convient aussi, mais il mesure le bras par rapport à la verticale, pas au
@@ -412,11 +412,11 @@ Cette section liste des questions à régler avec l'encadrant ; ce n'est pas un 
 
 > Modèle à faire relire par l'encadrant. Les champs entre crochets sont à compléter.
 
-**Étude de validation de l'application Mouvement (rééducation de l'épaule)**
+**Étude de validation de l'application RehabLens (rééducation de l'épaule)**
 Responsable : [nom de l'étudiant], cycle ingénieur « Digital en Santé », UM6SS, Casablanca.
 Encadrant : [nom, fonction, contact].
 
-**But de l'étude.** Vérifier si l'angle de l'épaule mesuré par l'application Mouvement avec une
+**But de l'étude.** Vérifier si l'angle de l'épaule mesuré par l'application RehabLens avec une
 simple webcam correspond à la mesure d'un goniomètre, et si l'application compte bien les
 mouvements.
 

@@ -180,7 +180,7 @@ def collect(folder):
 # ------------------------------------------------------------------ text
 TEXT = {
     "fr": {
-        "title": "Rapport de validation : angle et comptage de Mouvement",
+        "title": "Rapport de validation : angle et comptage de RehabLens",
         "generated": "Généré le {date} · dossier : `{folder}` · modèle(s) : {models}",
         "caveat": "Prototype éducatif. Ces résultats ne valent que pour les volontaires et les conditions de "
                   "cette étude ; les cibles sont celles proposées par le protocole, à confirmer avec l'encadrant.",
@@ -227,7 +227,7 @@ TEXT = {
         "chart_avr": "Application et goniomètre", "chart_err": "Écart par position",
     },
     "en": {
-        "title": "Validation report: Mouvement's angle and repetition count",
+        "title": "Validation report: RehabLens's angle and repetition count",
         "generated": "Generated on {date} · folder: `{folder}` · model(s): {models}",
         "caveat": "Educational prototype. These results only hold for this study's volunteers and conditions; "
                   "the targets are the protocol's proposals, to be confirmed with the supervisor.",

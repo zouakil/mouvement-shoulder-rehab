@@ -12,7 +12,7 @@ from src.session_processor import repetition_log
 from src.report_generator import generate_clinical_pdf_report
 from src.willy import willy_portrait
 
-st.set_page_config(page_title="Mouvement — ma séance",page_icon="🦾",layout="wide")
+st.set_page_config(page_title="RehabLens — ma séance",page_icon="🦾",layout="wide")
 if "rules_engine" not in st.session_state:
     st.session_state.rules_engine=RulesEngine(ExerciseConfig.from_yaml())
     st.session_state.repetition_logs=[]

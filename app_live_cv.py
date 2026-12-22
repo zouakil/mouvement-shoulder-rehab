@@ -78,7 +78,7 @@ def main(argv=None):
     parser, args = parse_args(argv)
     args.exercise = resolve_exercise_arg(args.exercise, parser)
     journal = app_log.setup()  # %APPDATA%\Mouvement\logs\mouvement.log
-    app_log.logger().info("Mouvement %s, Python %s, %s ; journal : %s", __version__, platform.python_version(),
+    app_log.logger().info("RehabLens %s, Python %s, %s ; journal : %s", __version__, platform.python_version(),
                           platform.platform(), journal.path)
     profile = Profile.load()
     config = build_config(parser, args)
@@ -100,7 +100,7 @@ def main(argv=None):
                 enable_high_dpi()
                 w, h = window_size()
                 webview.create_window(
-                    "Mouvement · Shoulder Rehab Studio",
+                    "RehabLens · Shoulder Rehab Studio",
                     url,
                     width=max(1180, w),
                     height=max(780, h),
@@ -112,7 +112,7 @@ def main(argv=None):
                 app_log.logger().warning("PyWebView fallback to browser (%s)", exc)
         import webbrowser
         webbrowser.open(url)
-        print(f"Mouvement Rehab Studio running at {url} — press Ctrl+C to quit.")
+        print(f"RehabLens running at {url} — press Ctrl+C to quit.")
         while server.started:
             import time
             time.sleep(0.5)

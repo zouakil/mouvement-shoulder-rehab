@@ -59,7 +59,7 @@ def render_home(director, guide=None, output_size=None, speaking=False):
     p.rect((0, 0, 1280, 96), fill=(255, 255, 255))
     p.rule(0, 96, 1280, 96, (214, 224, 228))
     draw_brand_badge(p, 48, 26)
-    p.text((94, 22), "mouvement", 28 / p.text_scale)
+    p.text((94, 22), "rehablens", 28 / p.text_scale)
     p.text((96, 62), ui("tagline", director.language), 14, TEAL, True)
     hit_boxes = []
     for action, label, bounds in home_buttons(director):

@@ -1,6 +1,6 @@
-# Mouvement: shoulder rehabilitation at home, with a webcam
+# RehabLens: shoulder rehabilitation at home, with a webcam
 
-Mouvement guides a patient through the shoulder exercises their physiotherapist prescribed,
+RehabLens guides a patient through the shoulder exercises their physiotherapist prescribed,
 using an ordinary webcam (or a phone used as a webcam). It watches the movement, tells the
 patient what to adjust while it happens, counts only the repetitions done properly, and
 writes two reports at the end of the session: a short, encouraging one for the patient and a
@@ -10,7 +10,7 @@ Everything runs on the patient's computer. No video ever leaves it.
 
 The interface and the voice guide, Willy, speak English and French.
 
-> **Not a medical device.** Mouvement is a student prototype. It supports exercises a
+> **Not a medical device.** RehabLens is a student prototype. It supports exercises a
 > physiotherapist has already prescribed; it does not diagnose, prescribe or replace a
 > clinician. Patients should stop at once if they feel sharp pain.
 
@@ -75,7 +75,7 @@ Models and voices are downloaded, not stored in the repository (see
 
 ## Running it
 
-Double-click **`Ouvrir Mouvement.cmd`**, or:
+Double-click **`Ouvrir RehabLens.cmd`**, or:
 
 ```powershell
 .\.env\Scripts\python.exe app_live_cv.py
@@ -107,7 +107,7 @@ always uses the real, unmirrored image, so the left and right arms are never con
 
 ## AI-written reports (optional)
 
-At the end of a session Mouvement writes two reports with different content:
+At the end of a session RehabLens writes two reports with different content:
 
 - **For the patient:** encouragement, progress since earlier visits, and, if pain went up,
   the advice to rest and tell their physiotherapist. It never gives a diagnosis, names a
@@ -156,7 +156,7 @@ files.
 | What | Where |
 |---|---|
 | Patients, sessions, settings | `%APPDATA%\Mouvement` on Windows, `~/.mouvement` elsewhere (`MOUVEMENT_DATA_DIR` overrides it) |
-| Exported reports (PDF, CSV) | `Documents\Mouvement` (`MOUVEMENT_EXPORT_DIR` overrides it) |
+| Exported reports (PDF, CSV) | `Documents\RehabLens` (`MOUVEMENT_EXPORT_DIR` overrides it) |
 | Log | `%APPDATA%\Mouvement\logs\mouvement.log` |
 
 Patient data and recordings are excluded from the repository by `.gitignore`.
@@ -165,7 +165,7 @@ Patient data and recordings are excluded from the repository by `.gitignore`.
 
 ```
 app_live_cv.py            Starts the app (native window, or --browser)
-Ouvrir Mouvement.cmd      Double-click launcher for Windows
+Ouvrir RehabLens.cmd      Double-click launcher for Windows
 config/                   Exercise definitions and thresholds (YAML)
 src/
   app_backend.py          Session flow: sign-in, pain, preview, exercise, report
@@ -230,7 +230,7 @@ be shared, is listed in [docs/licences.md](docs/licences.md). In short:
 The default silhouette body has no known licence; licence-free CC0 bodies are included as an
 alternative.
 
-Mouvement's own code is under the [MIT licence](LICENSE). The third-party packages, models and
+RehabLens's own code is under the [MIT licence](LICENSE). The third-party packages, models and
 voices keep their own licences above: Piper and the voices are installed or downloaded separately,
 not shipped in this repository.
 

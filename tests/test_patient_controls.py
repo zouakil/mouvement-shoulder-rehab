@@ -65,10 +65,10 @@ def test_fullscreen_text_is_rasterized_at_native_font_size_not_enlarged(monkeypa
     analysis=FrameAnalysis(0,metrics={})
     # cache=False: draw the static layer now, so its text is recorded (it may be cached by other tests)
     base=render_dashboard(source,analysis,processor,mode="ready",cache=False)
-    base_title=next(size for text,size in recorded if text == "mouvement")
+    base_title=next(size for text,size in recorded if text == "rehablens")
     recorded.clear()
     fullscreen=render_dashboard(source,analysis,processor,mode="ready",output_size=(1920,1080),cache=False)
-    native_title=next(size for text,size in recorded if text == "mouvement")
+    native_title=next(size for text,size in recorded if text == "rehablens")
     assert base.shape == (840,1280,3)
     assert fullscreen.shape == (1080,1920,3)
     assert base_title == 30

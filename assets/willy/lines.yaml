@@ -1128,8 +1128,8 @@ E8.01:
 E8.02:
   moment: The physio export is saved
   anim: nod
-  en: "I've saved the report in the Mouvement folder of your Documents."
-  fr: "J'ai enregistré le bilan dans le dossier Mouvement de vos Documents."
+  en: "I've saved the report in the RehabLens folder of your Documents."
+  fr: "J'ai enregistré le bilan dans le dossier RehabLens de vos Documents."
 
 # --- Everyday: pain and safety ---------------------------------------------------------------
 E9.01:

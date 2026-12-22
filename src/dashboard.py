@@ -492,7 +492,7 @@ def _chrome(width,height,lang,mode,arm,audio_enabled,details,help_visible,silhou
     p.rect((0,0,1280,96),fill=(255,255,255))
     p.rect((0,732,1280,840),fill=(255,255,255))
     draw_brand_badge(p,32,24)
-    p.text((74,17),"mouvement",30/p.text_scale)  # clean clinical wordmark clearing top-bar controls
+    p.text((74,17),"rehablens",30/p.text_scale)  # clean clinical wordmark clearing top-bar controls
     p.text((78,56),"Épaule / séance guidée",13,TEAL,True)
     p.rule(0,96,1280,96)
     p.rule(0,732,1280,732)

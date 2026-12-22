@@ -196,7 +196,7 @@ def render_preview(program: GuidedProgram, profile, config, guide=None,
     p.rect((0, 0, 1280, 96), fill=(255, 255, 255))
     p.rule(0, 96, 1280, 96, (214, 224, 228))
     draw_brand_badge(p, 48, 24)
-    p.text((94, 20), "mouvement", 28 / p.text_scale)
+    p.text((94, 20), "rehablens", 28 / p.text_scale)
     if program.between_exercises and program.index > 0:
         header_tag = f"EXERCICE {program.index} TERMINÉ ! · PROCHAIN : {program.index + 1}/{program.total}"
         if language == "en":

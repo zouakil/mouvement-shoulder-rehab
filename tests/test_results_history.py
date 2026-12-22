@@ -104,4 +104,4 @@ def test_results_and_history_open_after_a_session(monkeypatch, tmp_path):
     assert app.screens["history"].period == "7" and app.screens["results"].record["totals"]["reps"] >= 1
     said = [call.args[0] for call in app.fake_audio.say.call_args_list]
     assert any("movement" in line for line in said) and any(line.startswith("Your history starts here") for line in said)
-    assert "I've saved the report in the Mouvement folder of your Documents." in said
+    assert "I've saved the report in the RehabLens folder of your Documents." in said
